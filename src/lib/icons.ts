@@ -67,3 +67,24 @@ export const SORT_MARKS: Readonly<Record<SortKey, Mark>> = {
   pushed: { icon: "clock" },
   stars: { glyph: "★" },
 };
+
+export const AXIS_TIPS: Readonly<Record<GradeAxis, string>> = {
+  license: "Licence",
+  maintenance: "Maintenance",
+  quality: "Quality",
+};
+
+export const COVERAGE_TIPS: Readonly<Record<GradeCoverage, string>> = {
+  "graded-all": "Graded",
+  "graded-partial": "Partial",
+  "not-indexed": "Unindexed",
+};
+
+export const SORT_TIPS: Readonly<Record<SortKey, string>> = {
+  category: "Category",
+  created: "Created",
+  grade: "Grade",
+  name: "Name",
+  pushed: "Updated",
+  stars: "Stars",
+};

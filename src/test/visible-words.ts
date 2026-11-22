@@ -46,6 +46,9 @@ const UNIT_TOKEN = /\b\d[\d.]{0,5}(?:k|d|mo|y)\b/gu;
 const WORD = /\p{L}{2,}/gu;
 const SHOW_TEXT = 4;
 
+// A one-word hover tooltip naming an icon is allowed (textgate 2026-11-22); any longer title is chrome.
+const ONE_WORD_TIP = /^[A-Za-z-]{1,20}$/;
+
 export interface WordReport {
   /**
    * Text nodes looked at, so an empty or broken page cannot pass by having nothing to check.
@@ -64,8 +67,11 @@ export function visibleWords(root: Element): WordReport {
   const copy = root.cloneNode(true) as Element;
   const removable = copy.querySelectorAll([...HIDDEN_SELECTORS, ...CONTENT_SELECTORS].join(", "));
   for (const node of removable) node.remove();
-  const painted = copy.querySelectorAll("[title], [placeholder]");
-  const words: string[] = Array.from(painted, (node) => `title/placeholder on <${node.localName}>`);
+  // A one-word hover tooltip naming an icon is allowed (textgate 2026-11-22), not chrome.
+  const painted = [...copy.querySelectorAll("[title], [placeholder]")].filter(
+    (node) => node.hasAttribute("placeholder") || !ONE_WORD_TIP.test(node.getAttribute("title") ?? ""),
+  );
+  const words: string[] = painted.map((node) => `title/placeholder on <${node.localName}>`);
   const walker = copy.ownerDocument.createTreeWalker(copy, SHOW_TEXT);
   let inspected = 0;
   while (walker.nextNode() !== null) {

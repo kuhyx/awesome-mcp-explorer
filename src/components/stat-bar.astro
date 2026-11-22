@@ -5,7 +5,7 @@
  */
 import { EXPORT_FORMATS, SORT_LABELS } from "../lib/facet-defs.ts";
 import { DEFAULT_SORT, type SortKey } from "../lib/filter-sort.ts";
-import { SORT_MARKS } from "../lib/icons.ts";
+import { SORT_MARKS, SORT_TIPS } from "../lib/icons.ts";
 import Icon from "./icon.astro";
 import Mark from "./mark.astro";
 
@@ -21,7 +21,7 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
 <div class="statbar">
   <span class="count" role="status"><strong data-shown>{count}</strong> / <span data-total>{count}</span></span>
 
-  <div aria-label="Sort" class="sort" role="group">
+  <div aria-label="Sort" class="sort" role="group" title="Sort">
     <Icon name="sort" />
     {
       sortKeys.map((key) => {
@@ -31,6 +31,7 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
           aria-pressed={key === DEFAULT_SORT.key ? "true" : "false"}
           class:list={["chip", "icon-btn", { on: key === DEFAULT_SORT.key }]}
           data-sort-key={key}
+          title={SORT_TIPS[key]}
           type="button"
         >
           <Mark mark={SORT_MARKS[key]} />
@@ -38,17 +39,17 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
         );
       })
     }
-    <button aria-label="Sort descending" class="chip icon-btn" data-action="sort-dir" type="button">↓</button>
+    <button aria-label="Sort descending" class="chip icon-btn" data-action="sort-dir" title="Order" type="button">↓</button>
   </div>
 
   <div class="statbar-actions">
-    <button aria-label="Reset filters" class="chip icon-btn" data-action="reset" hidden type="button">
+    <button aria-label="Reset filters" class="chip icon-btn" data-action="reset" hidden title="Reset" type="button">
       <Icon name="reset" /><span class="badge" data-reset-count>0</span>
     </button>
-    <button aria-label="Copy link" class="chip icon-btn copy-btn" data-action="copy" type="button">
+    <button aria-label="Copy link" class="chip icon-btn copy-btn" data-action="copy" title="Copy" type="button">
       <Icon class="when-idle" name="link" /><Icon class="when-copied" name="check" />
     </button>
-    <label class="sort">
+    <label class="sort" title="Export">
       <Icon name="download" />
       <select aria-label="Export" data-export>
         <option hidden selected value=""></option>

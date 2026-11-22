@@ -16,7 +16,7 @@ import type { GradeCoverage } from "../lib/grade.ts";
 
 import { COVERAGE_LABELS } from "../lib/facet-defs.ts";
 import { GRADE_AXES, GRADES } from "../lib/grade.ts";
-import { AXIS_ICONS, COVERAGE_ICONS } from "../lib/icons.ts";
+import { AXIS_ICONS, AXIS_TIPS, COVERAGE_ICONS, COVERAGE_TIPS } from "../lib/icons.ts";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -28,7 +28,7 @@ const coverages = Object.entries(COVERAGE_LABELS) as [GradeCoverage, string][];
 ---
 
 <fieldset aria-label="Glama grade" class="facet" data-grade>
-  <legend><Icon name="grade" /></legend>
+  <legend title="Grade"><Icon name="grade" /></legend>
 
   <button aria-label="Triple-A only" aria-pressed="false" class="aaa-toggle" data-action="toggle-aaa" type="button">
     <span class="aaa-mark">AAA</span>
@@ -39,7 +39,7 @@ const coverages = Object.entries(COVERAGE_LABELS) as [GradeCoverage, string][];
     {
       GRADE_AXES.map((axis) => {
         return (
-        <label class="grade-axis">
+        <label class="grade-axis" title={AXIS_TIPS[axis]}>
           <Icon name={AXIS_ICONS[axis]} />
           <span aria-hidden="true">≥</span>
           <select aria-label={`${axis} at least`} data-axis={axis}>
@@ -56,7 +56,7 @@ const coverages = Object.entries(COVERAGE_LABELS) as [GradeCoverage, string][];
     {
       coverages.map(([coverage, label]) => {
         return (
-        <button aria-label={label} aria-pressed="false" class="chip" data-coverage={coverage} type="button">
+        <button aria-label={label} aria-pressed="false" class="chip" data-coverage={coverage} title={COVERAGE_TIPS[coverage]} type="button">
           <Icon name={COVERAGE_ICONS[coverage]} /> <span class="tri-count">{facets.gradeCoverage.get(coverage) ?? 0}</span>
         </button>
         );

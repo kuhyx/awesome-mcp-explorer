@@ -22,13 +22,14 @@ interface Props {
   inferred?: boolean;
   label: string;
   options: readonly FacetOption[];
+  tip: string;
 }
 
-const { counts, facet, icon, inferred = false, label, options } = Astro.props;
+const { counts, facet, icon, inferred = false, label, options, tip } = Astro.props;
 ---
 
 <fieldset aria-label={label} class="facet" data-facet={facet}>
-  <legend>
+  <legend title={tip}>
     <Icon name={icon} />
     <span aria-label="Any" class="facet-summary" role="img">·</span>
   </legend>

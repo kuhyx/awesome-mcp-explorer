@@ -284,7 +284,7 @@
 <span class="preset-saved">
 <button class="chip on" data-preset="" type="button">
 </button>
-<button class="chip preset-del" data-preset-delete="" type="button">
+<button class="chip preset-del" data-preset-delete="" title="Delete" type="button">
 <svg aria-hidden="true" class="icon" data-icon="close">
 <use href="#i-close">
 </use>
@@ -294,7 +294,7 @@
 </template>
 <form class="preset-save" data-preset-form>
 <input aria-label="Preset name" data-preset-name>
-<button aria-label="Save current as preset" class="chip icon-btn" disabled type="submit">
+<button aria-label="Save current as preset" class="chip icon-btn" disabled title="Save" type="submit">
 <svg aria-hidden="true" class="icon" data-icon="save">
 <use href="#i-save">
 </use>
@@ -307,52 +307,52 @@
 <span class="count" role="status">
 <strong data-shown>5</strong> / <span data-total>5</span>
 </span>
-<div aria-label="Sort" class="sort" role="group">
+<div aria-label="Sort" class="sort" role="group" title="Sort">
 <svg aria-hidden="true" class="icon" data-icon="sort">
 <use href="#i-sort">
 </use>
 </svg>
-<button aria-label="Sort by category" aria-pressed="false" class="chip icon-btn" data-sort-key="category" type="button">
+<button aria-label="Sort by category" aria-pressed="false" class="chip icon-btn" data-sort-key="category" title="Category" type="button">
 <svg aria-hidden="true" class="icon" data-icon="folder">
 <use href="#i-folder">
 </use>
 </svg>
 </button>
-<button aria-label="Sort by age" aria-pressed="false" class="chip icon-btn" data-sort-key="created" type="button">
+<button aria-label="Sort by age" aria-pressed="false" class="chip icon-btn" data-sort-key="created" title="Created" type="button">
 <svg aria-hidden="true" class="icon" data-icon="calendar">
 <use href="#i-calendar">
 </use>
 </svg>
 </button>
-<button aria-label="Sort by grade" aria-pressed="false" class="chip icon-btn" data-sort-key="grade" type="button">
+<button aria-label="Sort by grade" aria-pressed="false" class="chip icon-btn" data-sort-key="grade" title="Grade" type="button">
 <svg aria-hidden="true" class="icon" data-icon="grade">
 <use href="#i-grade">
 </use>
 </svg>
 </button>
-<button aria-label="Sort by name" aria-pressed="false" class="chip icon-btn" data-sort-key="name" type="button">
+<button aria-label="Sort by name" aria-pressed="false" class="chip icon-btn" data-sort-key="name" title="Name" type="button">
 <span aria-hidden="true" class="glyph">A–Z</span>
 </button>
-<button aria-label="Sort by last push" aria-pressed="false" class="chip icon-btn" data-sort-key="pushed" type="button">
+<button aria-label="Sort by last push" aria-pressed="false" class="chip icon-btn" data-sort-key="pushed" title="Updated" type="button">
 <svg aria-hidden="true" class="icon" data-icon="clock">
 <use href="#i-clock">
 </use>
 </svg>
 </button>
-<button aria-label="Sort by stars" aria-pressed="true" class="chip icon-btn on" data-sort-key="stars" type="button">
+<button aria-label="Sort by stars" aria-pressed="true" class="chip icon-btn on" data-sort-key="stars" title="Stars" type="button">
 <span aria-hidden="true" class="glyph">★</span>
 </button>
-<button aria-label="Sort descending" class="chip icon-btn" data-action="sort-dir" type="button">↓</button>
+<button aria-label="Sort descending" class="chip icon-btn" data-action="sort-dir" title="Order" type="button">↓</button>
 </div>
 <div class="statbar-actions">
-<button aria-label="Reset filters" class="chip icon-btn" data-action="reset" hidden type="button">
+<button aria-label="Reset filters" class="chip icon-btn" data-action="reset" hidden title="Reset" type="button">
 <svg aria-hidden="true" class="icon" data-icon="reset">
 <use href="#i-reset">
 </use>
 </svg>
 <span class="badge" data-reset-count>0</span>
 </button>
-<button aria-label="Copy link" class="chip icon-btn copy-btn" data-action="copy" type="button">
+<button aria-label="Copy link" class="chip icon-btn copy-btn" data-action="copy" title="Copy" type="button">
 <svg aria-hidden="true" class="icon when-idle" data-icon="link">
 <use href="#i-link">
 </use>
@@ -362,7 +362,7 @@
 </use>
 </svg>
 </button>
-<label class="sort">
+<label class="sort" title="Export">
 <svg aria-hidden="true" class="icon" data-icon="download">
 <use href="#i-download">
 </use>
@@ -380,7 +380,7 @@
 <div class="body">
 <aside class="filters">
 <fieldset aria-label="Glama grade" class="facet" data-grade>
-<legend>
+<legend title="Grade">
 <svg aria-hidden="true" class="icon" data-icon="grade">
 <use href="#i-grade">
 </use>
@@ -391,7 +391,7 @@
 <span class="tri-count" data-count="aaa">1</span>
 </button>
 <div class="grade-axes">
-<label class="grade-axis">
+<label class="grade-axis" title="Licence">
 <svg aria-hidden="true" class="icon" data-icon="scale">
 <use href="#i-scale">
 </use>
@@ -406,7 +406,7 @@
 <option value="F">F</option>
 </select>
 </label>
-<label class="grade-axis">
+<label class="grade-axis" title="Quality">
 <svg aria-hidden="true" class="icon" data-icon="star">
 <use href="#i-star">
 </use>
@@ -421,7 +421,7 @@
 <option value="F">F</option>
 </select>
 </label>
-<label class="grade-axis">
+<label class="grade-axis" title="Maintenance">
 <svg aria-hidden="true" class="icon" data-icon="wrench">
 <use href="#i-wrench">
 </use>
@@ -438,19 +438,19 @@
 </label>
 </div>
 <div class="coverage-row">
-<button aria-label="All three graded" aria-pressed="false" class="chip" data-coverage="graded-all" type="button">
+<button aria-label="All three graded" aria-pressed="false" class="chip" data-coverage="graded-all" title="Graded" type="button">
 <svg aria-hidden="true" class="icon" data-icon="cov-all">
 <use href="#i-cov-all">
 </use>
 </svg> <span class="tri-count">2</span>
 </button>
-<button aria-label="Partly graded" aria-pressed="false" class="chip" data-coverage="graded-partial" type="button">
+<button aria-label="Partly graded" aria-pressed="false" class="chip" data-coverage="graded-partial" title="Partial" type="button">
 <svg aria-hidden="true" class="icon" data-icon="cov-part">
 <use href="#i-cov-part">
 </use>
 </svg> <span class="tri-count">1</span>
 </button>
-<button aria-label="Not on Glama" aria-pressed="false" class="chip" data-coverage="not-indexed" type="button">
+<button aria-label="Not on Glama" aria-pressed="false" class="chip" data-coverage="not-indexed" title="Unindexed" type="button">
 <svg aria-hidden="true" class="icon" data-icon="cov-none">
 <use href="#i-cov-none">
 </use>
@@ -466,7 +466,7 @@
 </div>
 </fieldset>
 <fieldset aria-label="Provenance" class="facet">
-<legend>
+<legend title="Provenance">
 <svg aria-hidden="true" class="icon" data-icon="shield">
 <use href="#i-shield">
 </use>
@@ -475,7 +475,7 @@
 <button aria-label="Official only" aria-pressed="false" class="chip" data-action="toggle-official" type="button">
 <span aria-hidden="true">🎖️</span> <span class="tri-count" data-count="official">1</span>
 </button>
-<button aria-label="Hide archived" aria-pressed="false" class="chip icon-btn" data-action="toggle-archived" type="button">
+<button aria-label="Hide archived" aria-pressed="false" class="chip icon-btn" data-action="toggle-archived" title="Archived" type="button">
 <svg aria-hidden="true" class="icon" data-icon="archive">
 <use href="#i-archive">
 </use>
@@ -483,7 +483,7 @@
 </button>
 </fieldset>
 <fieldset aria-label="Language" class="facet" data-facet="languages">
-<legend>
+<legend title="Language">
 <svg aria-hidden="true" class="icon" data-icon="code">
 <use href="#i-code">
 </use>
@@ -534,7 +534,7 @@
 </div>
 </fieldset>
 <fieldset aria-label="Scope (local vs cloud)" class="facet" data-facet="scope">
-<legend>
+<legend title="Scope">
 <svg aria-hidden="true" class="icon" data-icon="pin">
 <use href="#i-pin">
 </use>
@@ -560,7 +560,7 @@
 </div>
 </fieldset>
 <fieldset aria-label="Operating system" class="facet" data-facet="os">
-<legend>
+<legend title="OS">
 <svg aria-hidden="true" class="icon" data-icon="monitor">
 <use href="#i-monitor">
 </use>
@@ -586,7 +586,7 @@
 </div>
 </fieldset>
 <fieldset aria-label="Licence" class="facet" data-facet="foss">
-<legend>
+<legend title="Licence">
 <svg aria-hidden="true" class="icon" data-icon="scale">
 <use href="#i-scale">
 </use>
@@ -620,7 +620,7 @@
 </div>
 </fieldset>
 <fieldset aria-label="Cost (inferred)" class="facet" data-facet="cost">
-<legend>
+<legend title="Cost">
 <svg aria-hidden="true" class="icon" data-icon="coin">
 <use href="#i-coin">
 </use>
@@ -658,7 +658,7 @@
 </div>
 </fieldset>
 <fieldset aria-label="Rate limit (inferred)" class="facet" data-facet="rateLimited">
-<legend>
+<legend title="Rate-limit">
 <svg aria-hidden="true" class="icon" data-icon="gauge">
 <use href="#i-gauge">
 </use>
@@ -715,7 +715,7 @@
 </range-slider>
 </div>
 <div class="slider-row" data-slider="pushed">
-<span class="slider-icon">
+<span class="slider-icon" title="Updated">
 <svg aria-hidden="true" class="icon" data-icon="clock">
 <use href="#i-clock">
 </use>
@@ -739,7 +739,7 @@
 </range-slider>
 </div>
 <fieldset aria-label="Category" class="facet" data-facet="categories">
-<legend>
+<legend title="Category">
 <svg aria-hidden="true" class="icon" data-icon="folder">
 <use href="#i-folder">
 </use>
@@ -779,8 +779,8 @@
 <div class="row-main">
 <div class="row-head">
 <a class="row-name" href="https://github.com/acme/ddd-server" rel="noreferrer" target="_blank">acme/ddd-server</a>
-<span aria-label="Official implementation" class="chip chip-official" role="img">🎖️</span>
-<span aria-label="Archived on GitHub" class="chip chip-dead" role="img">
+<span aria-label="Official implementation" class="chip chip-official" role="img" title="Official">🎖️</span>
+<span aria-label="Archived on GitHub" class="chip chip-dead" role="img" title="Archived">
 <svg aria-hidden="true" class="icon" data-icon="archive">
 <use href="#i-archive">
 </use>
@@ -791,12 +791,12 @@
 <div class="row-chips">
 <span class="chip chip-lang">typescript</span>
 <span class="chip chip-scope">cloud</span>
-<span aria-label="paid" class="chip chip-fact" role="img">
+<span aria-label="paid" class="chip chip-fact" role="img" title="Cost">
 <svg aria-hidden="true" class="icon" data-icon="coin">
 <use href="#i-coin">
 </use>
 </svg>$</span>
-<span aria-label="rate limited" class="chip chip-fact" role="img">
+<span aria-label="rate limited" class="chip chip-fact" role="img" title="Rate-limit">
 <svg aria-hidden="true" class="icon" data-icon="gauge">
 <use href="#i-gauge">
 </use>
@@ -807,17 +807,17 @@
 </div>
 <div class="row-meta">
 <div class="grades">
-<span aria-label="license: A" class="grade grade-A" role="img">
+<span aria-label="license: A" class="grade grade-A" role="img" title="Licence">
 <svg aria-hidden="true" class="icon" data-icon="scale">
 <use href="#i-scale">
 </use>
 </svg>A</span>
-<span aria-label="quality: C" class="grade grade-C" role="img">
+<span aria-label="quality: C" class="grade grade-C" role="img" title="Quality">
 <svg aria-hidden="true" class="icon" data-icon="star">
 <use href="#i-star">
 </use>
 </svg>C</span>
-<span aria-label="maintenance: not graded" class="grade grade-ungraded" role="img">
+<span aria-label="maintenance: not graded" class="grade grade-ungraded" role="img" title="Maintenance">
 <svg aria-hidden="true" class="icon" data-icon="wrench">
 <use href="#i-wrench">
 </use>
@@ -825,8 +825,8 @@
 </span>
 </div>
 <div class="row-stats">
-<span aria-label="GitHub stars" role="img">★ 12k</span>
-<span class="row-pushed">
+<span aria-label="GitHub stars" role="img" title="Stars">★ 12k</span>
+<span class="row-pushed" title="Updated">
 <svg aria-hidden="true" class="icon" data-icon="clock">
 <use href="#i-clock">
 </use>
@@ -845,12 +845,12 @@
 <div class="row-chips">
 <span class="chip chip-lang">typescript</span>
 <span class="chip chip-scope">local</span>
-<span aria-label="free, inferred" class="chip chip-inferred" role="img">
+<span aria-label="free, inferred" class="chip chip-inferred" role="img" title="Cost">
 <svg aria-hidden="true" class="icon" data-icon="coin">
 <use href="#i-coin">
 </use>
 </svg>0</span>
-<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img">
+<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img" title="Rate-limit">
 <svg aria-hidden="true" class="icon" data-icon="gauge">
 <use href="#i-gauge">
 </use>
@@ -860,17 +860,17 @@
 </div>
 <div class="row-meta">
 <div class="grades">
-<span aria-label="not on Glama" class="grade grade-none" role="img">∅</span>
+<span aria-label="not on Glama" class="grade grade-none" role="img" title="Ungraded">∅</span>
 </div>
 <div class="row-stats">
-<span aria-label="GitHub stars" role="img">★ 1.5k</span>
-<span class="row-pushed">
+<span aria-label="GitHub stars" role="img" title="Stars">★ 1.5k</span>
+<span class="row-pushed" title="Updated">
 <svg aria-hidden="true" class="icon" data-icon="clock">
 <use href="#i-clock">
 </use>
 </svg> <time class="row-age" datetime="2026-07-01T00:00:00Z">2026-07-01</time>
 </span>
-<span aria-label="No licence file: all rights reserved" class="foss-no" role="img">©</span>
+<span aria-label="No licence file: all rights reserved" class="foss-no" role="img" title="Proprietary">©</span>
 </div>
 </div>
 </article>
@@ -883,12 +883,12 @@
 <div class="row-chips">
 <span class="chip chip-lang">typescript</span>
 <span class="chip chip-scope">cloud</span>
-<span aria-label="free, inferred" class="chip chip-inferred" role="img">
+<span aria-label="free, inferred" class="chip chip-inferred" role="img" title="Cost">
 <svg aria-hidden="true" class="icon" data-icon="coin">
 <use href="#i-coin">
 </use>
 </svg>0</span>
-<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img">
+<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img" title="Rate-limit">
 <svg aria-hidden="true" class="icon" data-icon="gauge">
 <use href="#i-gauge">
 </use>
@@ -898,25 +898,25 @@
 </div>
 <div class="row-meta">
 <div class="grades">
-<span aria-label="license: A" class="grade grade-A" role="img">
+<span aria-label="license: A" class="grade grade-A" role="img" title="Licence">
 <svg aria-hidden="true" class="icon" data-icon="scale">
 <use href="#i-scale">
 </use>
 </svg>A</span>
-<span aria-label="quality: A" class="grade grade-A" role="img">
+<span aria-label="quality: A" class="grade grade-A" role="img" title="Quality">
 <svg aria-hidden="true" class="icon" data-icon="star">
 <use href="#i-star">
 </use>
 </svg>A</span>
-<span aria-label="maintenance: A" class="grade grade-A" role="img">
+<span aria-label="maintenance: A" class="grade grade-A" role="img" title="Maintenance">
 <svg aria-hidden="true" class="icon" data-icon="wrench">
 <use href="#i-wrench">
 </use>
 </svg>A</span>
 </div>
 <div class="row-stats">
-<span aria-label="GitHub stars" role="img">★ 500</span>
-<span class="row-pushed">
+<span aria-label="GitHub stars" role="img" title="Stars">★ 500</span>
+<span class="row-pushed" title="Updated">
 <svg aria-hidden="true" class="icon" data-icon="clock">
 <use href="#i-clock">
 </use>
@@ -935,12 +935,12 @@
 <div class="row-chips">
 <span class="chip chip-lang">rust</span>
 <span class="chip chip-scope">cloud</span>
-<span aria-label="free, inferred" class="chip chip-inferred" role="img">
+<span aria-label="free, inferred" class="chip chip-inferred" role="img" title="Cost">
 <svg aria-hidden="true" class="icon" data-icon="coin">
 <use href="#i-coin">
 </use>
 </svg>0</span>
-<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img">
+<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img" title="Rate-limit">
 <svg aria-hidden="true" class="icon" data-icon="gauge">
 <use href="#i-gauge">
 </use>
@@ -950,25 +950,25 @@
 </div>
 <div class="row-meta">
 <div class="grades">
-<span aria-label="license: A" class="grade grade-A" role="img">
+<span aria-label="license: A" class="grade grade-A" role="img" title="Licence">
 <svg aria-hidden="true" class="icon" data-icon="scale">
 <use href="#i-scale">
 </use>
 </svg>A</span>
-<span aria-label="quality: A" class="grade grade-A" role="img">
+<span aria-label="quality: A" class="grade grade-A" role="img" title="Quality">
 <svg aria-hidden="true" class="icon" data-icon="star">
 <use href="#i-star">
 </use>
 </svg>A</span>
-<span aria-label="maintenance: B" class="grade grade-B" role="img">
+<span aria-label="maintenance: B" class="grade grade-B" role="img" title="Maintenance">
 <svg aria-hidden="true" class="icon" data-icon="wrench">
 <use href="#i-wrench">
 </use>
 </svg>B</span>
 </div>
 <div class="row-stats">
-<span aria-label="GitHub stars" role="img">★ 50</span>
-<span class="row-pushed">
+<span aria-label="GitHub stars" role="img" title="Stars">★ 50</span>
+<span class="row-pushed" title="Updated">
 <svg aria-hidden="true" class="icon" data-icon="clock">
 <use href="#i-clock">
 </use>
@@ -987,12 +987,12 @@
 <div class="row-chips">
 <span class="chip chip-lang">typescript</span>
 <span class="chip chip-scope">cloud</span>
-<span aria-label="free, inferred" class="chip chip-inferred" role="img">
+<span aria-label="free, inferred" class="chip chip-inferred" role="img" title="Cost">
 <svg aria-hidden="true" class="icon" data-icon="coin">
 <use href="#i-coin">
 </use>
 </svg>0</span>
-<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img">
+<span aria-label="no rate limit, inferred" class="chip chip-inferred" role="img" title="Rate-limit">
 <svg aria-hidden="true" class="icon" data-icon="gauge">
 <use href="#i-gauge">
 </use>
@@ -1002,17 +1002,17 @@
 </div>
 <div class="row-meta">
 <div class="grades">
-<span aria-label="not on Glama" class="grade grade-none" role="img">∅</span>
+<span aria-label="not on Glama" class="grade grade-none" role="img" title="Ungraded">∅</span>
 </div>
 <div class="row-stats">
-<span aria-label="GitHub stars" role="img">★ ?</span>
-<span aria-label="repository gone" class="foss-no" role="img">
+<span aria-label="GitHub stars" role="img" title="Stars">★ ?</span>
+<span aria-label="repository gone" class="foss-no" role="img" title="Gone">
 <svg aria-hidden="true" class="icon" data-icon="link-off">
 <use href="#i-link-off">
 </use>
 </svg>
 </span>
-<span aria-label="No licence file: all rights reserved" class="foss-no" role="img">©</span>
+<span aria-label="No licence file: all rights reserved" class="foss-no" role="img" title="Proprietary">©</span>
 </div>
 </div>
 </article>

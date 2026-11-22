@@ -31,12 +31,12 @@ import Mark from "./mark.astro";
   <template data-saved-template>
     <span class="preset-saved">
       <button class="chip on" data-preset="" type="button"></button>
-      <button class="chip preset-del" data-preset-delete="" type="button"><Icon name="close" /></button>
+      <button class="chip preset-del" data-preset-delete="" title="Delete" type="button"><Icon name="close" /></button>
     </span>
   </template>
 
   <form class="preset-save" data-preset-form>
     <input aria-label="Preset name" data-preset-name />
-    <button aria-label="Save current as preset" class="chip icon-btn" disabled type="submit"><Icon name="save" /></button>
+    <button aria-label="Save current as preset" class="chip icon-btn" disabled title="Save" type="submit"><Icon name="save" /></button>
   </form>
 </div>

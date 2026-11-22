@@ -16,9 +16,10 @@
  */
 import type { Server } from "../lib/server.ts";
 
+import { FACETS } from "../lib/facet-defs.ts";
 import { COST_LABELS, COST_MARKS, formatDate, formatStars, RATE_LABELS, RATE_MARKS } from "../lib/format.ts";
 import { GRADE_AXES } from "../lib/grade.ts";
-import { AXIS_ICONS } from "../lib/icons.ts";
+import { AXIS_ICONS, AXIS_TIPS } from "../lib/icons.ts";
 import Icon from "./icon.astro";
 
 interface Props {
@@ -29,13 +30,16 @@ const { server } = Astro.props;
 const { gh, glama } = server;
 const isArchived = gh?.archived === true;
 const spdx = gh?.spdx ?? null;
+const costFacet = FACETS.find(f => f.key === "cost");
+const rateFacet = FACETS.find(f => f.key === "rateLimited");
 const facts = [
-  { fact: server.cost, icon: "coin", label: COST_LABELS[server.cost.value], mark: COST_MARKS[server.cost.value] },
+  { fact: server.cost, icon: "coin", label: COST_LABELS[server.cost.value], mark: COST_MARKS[server.cost.value], tip: costFacet?.tip ?? "Cost" },
   {
     fact: server.rateLimited,
     icon: "gauge",
     label: RATE_LABELS[server.rateLimited.value],
     mark: RATE_MARKS[server.rateLimited.value],
+    tip: rateFacet?.tip ?? "Rate-limit",
   },
 ] as const;
 ---
@@ -44,20 +48,21 @@ const facts = [
   <div class="row-main">
     <div class="row-head">
       <a class="row-name" href={server.url} rel="noreferrer" target="_blank">{server.id}</a>
-      {server.official && <span aria-label="Official implementation" class="chip chip-official" role="img">🎖️</span>}
-      {isArchived && <span aria-label="Archived on GitHub" class="chip chip-dead" role="img"><Icon name="archive" /></span>}
+      {server.official && <span aria-label="Official implementation" class="chip chip-official" role="img" title="Official">🎖️</span>}
+      {isArchived && <span aria-label="Archived on GitHub" class="chip chip-dead" role="img" title="Archived"><Icon name="archive" /></span>}
     </div>
     <p class="row-desc">{server.description}</p>
     <div class="row-chips">
       {server.languages.map((language) => <span class="chip chip-lang">{language}</span>)}
       {server.scope.map((scope) => <span class="chip chip-scope">{scope}</span>)}
       {
-        facts.map(({ fact, icon, label, mark }) => {
+        facts.map(({ fact, icon, label, mark, tip }) => {
           return (
           <span
             aria-label={fact.source === "inferred" ? `${label}, inferred` : label}
             class:list={["chip", fact.source === "inferred" ? "chip-inferred" : "chip-fact"]}
             role="img"
+            title={tip}
           >
             <Icon name={icon} />
             {mark}
@@ -73,7 +78,7 @@ const facts = [
     <div class="grades">
       {
         glama === null ? (
-          <span aria-label="not on Glama" class="grade grade-none" role="img">∅</span>
+          <span aria-label="not on Glama" class="grade grade-none" role="img" title="Ungraded">∅</span>
         ) : (
           GRADE_AXES.map((axis) => {
             return (
@@ -81,6 +86,7 @@ const facts = [
               aria-label={`${axis}: ${glama[axis] ?? "not graded"}`}
               class={`grade grade-${glama[axis] ?? "ungraded"}`}
               role="img"
+              title={AXIS_TIPS[axis]}
             >
               <Icon name={AXIS_ICONS[axis]} />
               {glama[axis]}
@@ -91,17 +97,17 @@ const facts = [
       }
     </div>
     <div class="row-stats">
-      <span aria-label="GitHub stars" role="img">★ {gh === null ? "?" : formatStars(gh.stars)}</span>
+      <span aria-label="GitHub stars" role="img" title="Stars">★ {gh === null ? "?" : formatStars(gh.stars)}</span>
       {
         gh === null ? (
-          <span aria-label="repository gone" class="foss-no" role="img"><Icon name="link-off" /></span>
+          <span aria-label="repository gone" class="foss-no" role="img" title="Gone"><Icon name="link-off" /></span>
         ) : (
-          <span class="row-pushed"><Icon name="clock" /> <time class="row-age" datetime={gh.pushedAt}>{formatDate(gh.pushedAt)}</time></span>
+          <span class="row-pushed" title="Updated"><Icon name="clock" /> <time class="row-age" datetime={gh.pushedAt}>{formatDate(gh.pushedAt)}</time></span>
         )
       }
       {
         spdx === null ? (
-          <span aria-label="No licence file: all rights reserved" class="foss-no" role="img">©</span>
+          <span aria-label="No licence file: all rights reserved" class="foss-no" role="img" title="Proprietary">©</span>
         ) : (
           <span class:list={["row-spdx", gh?.isFoss === "yes" ? "foss-yes" : "foss-no"]}>{spdx}</span>
         )

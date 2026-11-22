@@ -30,11 +30,11 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
   <GradeFilter facets={facets} />
 
   <fieldset aria-label="Provenance" class="facet">
-    <legend><Icon name="shield" /></legend>
+    <legend title="Provenance"><Icon name="shield" /></legend>
     <button aria-label="Official only" aria-pressed="false" class="chip" data-action="toggle-official" type="button">
       <span aria-hidden="true">🎖️</span> <span class="tri-count" data-count="official">{facets.official}</span>
     </button>
-    <button aria-label="Hide archived" aria-pressed="false" class="chip icon-btn" data-action="toggle-archived" type="button">
+    <button aria-label="Hide archived" aria-pressed="false" class="chip icon-btn" data-action="toggle-archived" title="Archived" type="button">
       <Icon name="archive" />
     </button>
   </fieldset>
@@ -49,6 +49,7 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
           inferred={spec.inferred}
           label={spec.label}
           options={spec.options}
+          tip={spec.tip}
         />
       );
     })
@@ -59,7 +60,7 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
     <RangeSlider format={formatStars} label="Stars" values={stars} />
   </div>
   <div class="slider-row" data-slider="pushed">
-    <span class="slider-icon"><Icon name="clock" /></span>
+    <span class="slider-icon" title="Updated"><Icon name="clock" /></span>
     <RangeSlider format={formatMonth} label="Last push" values={pushed} />
   </div>
 
@@ -69,5 +70,6 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
     icon="folder"
     label="Category"
     options={categories.map((name) => ({ name, value: name }))}
+    tip="Category"
   />
 </aside>

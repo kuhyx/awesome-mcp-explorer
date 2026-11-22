@@ -50,6 +50,7 @@ export interface FacetSpec {
    */
   readonly label: string;
   readonly options: readonly FacetOption[];
+  readonly tip: string;
 }
 
 /**
@@ -106,15 +107,17 @@ export const FACETS: readonly FacetSpec[] = [
     key: "languages",
     label: "Language",
     options: named(LANGUAGES, (v) => LANGUAGE_NAMES[v]),
+    tip: "Language",
   },
-  { icon: "pin", inferred: false, key: "scope", label: "Scope (local vs cloud)", options: named(SCOPES, String) },
-  { icon: "monitor", inferred: false, key: "os", label: "Operating system", options: named(OPERATING_SYSTEMS, String) },
+  { icon: "pin", inferred: false, key: "scope", label: "Scope (local vs cloud)", options: named(SCOPES, String), tip: "Scope" },
+  { icon: "monitor", inferred: false, key: "os", label: "Operating system", options: named(OPERATING_SYSTEMS, String), tip: "OS" },
   {
     icon: "scale",
     inferred: false,
     key: "foss",
     label: "Licence",
     options: named(TRI_ORDER, (v) => FOSS_NAMES[v], FOSS_MARKS),
+    tip: "Licence",
   },
   {
     icon: "coin",
@@ -122,6 +125,7 @@ export const FACETS: readonly FacetSpec[] = [
     key: "cost",
     label: "Cost (inferred)",
     options: named(COST_ORDER, (v) => COST_LABELS[v], COST_MARKS),
+    tip: "Cost",
   },
   {
     icon: "gauge",
@@ -129,6 +133,7 @@ export const FACETS: readonly FacetSpec[] = [
     key: "rateLimited",
     label: "Rate limit (inferred)",
     options: named(TRI_ORDER, (v) => RATE_LABELS[v], RATE_MARKS),
+    tip: "Rate-limit",
   },
 ];
 
