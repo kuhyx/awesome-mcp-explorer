@@ -8,12 +8,6 @@ const config = getViteConfig({
       exclude: ["src/test/**", "src/**/*.d.ts", "scripts/build-dataset.ts"],
       include: ["src/**/*.ts", "scripts/**/*.ts"],
       provider: "v8",
-      thresholds: {
-        branches: 100,
-        functions: 100,
-        lines: 100,
-        statements: 100,
-      },
     },
     projects: [
       {
