@@ -22,7 +22,7 @@
   "dependencies": {
     "@kuhyx/kuhy-credit": "github:kuhyx/utils#kuhy-credit-v0.3.0&path:kuhy_credit/web",
     "@kuhyx/web-ui": "github:kuhyx/utils#web_ui-v0.5.0&path:/web_ui",
-    "astro": "7.4.13"
+    "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -31,11 +31,11 @@
     "@eslint/js": "10.0.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
-    "@testing-library/user-event": "14.6.13",
+    "@testing-library/user-event": "14.6.14",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.16.0",
-    "eslint-plugin-astro": "3.2.2",
+    "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-perfectionist": "5.14.0",
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-unicorn": "80.0.0",
