@@ -1,115 +1,174 @@
-# awesome-mcp-explorer
+# The `awesome-mcp-explorer` site helps you find MCP servers
 
-Filter and sort every server in
-[punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers)
-— 2,981 of them — by Glama grade, licence, scope, language, OS, popularity and
-activity. Static site, works offline, every filter lives in the URL.
+This site lets you filter and sort each server in
+[`punkpeye/awesome-mcp-servers`](https://github.com/punkpeye/awesome-mcp-servers).
+That list holds 2,981 servers.
+You can filter them by the grade from `Glama`, by licence, and by scope.
+You can also filter them by language and by `OS`.
+The stars show how well liked a server is.
+You can filter the list by stars too.
+The date of the last push shows how much work it still gets.
+You can filter the list by that date as well.
+You can run the site offline, since it needs just plain files.
+The URL holds each filter that you set.
 
 ```bash
 ./run.sh
 ```
 
-That picks a Node 24+ already on your machine (installing the latest LTS via
-nvm only if there is none), installs dependencies, builds the dataset if it is
-missing, serves the site and opens your browser.
+That script picks a `Node 24+` that your PC already has.
+If you have none, it gets the `LTS` that came out last through `nvm`.
+It does not touch `nvm` if you have a `Node`.
+It then installs the packages.
+It builds the data set if you do not have it yet.
+It serves the site and starts your browser on it.
 
-## Why
+## This part says why we built the site
 
-The upstream list is a 1.1 MB README. Everything useful about a server —
-whether it is official, what language it is in, whether it runs locally or
-against a cloud API — is encoded as emoji in flat markdown, and its quality
-grades live on a different site entirely. There is no way to ask
-*"show me every triple-A, FOSS, local-only Rust server that is still
-maintained"*. This answers that in one URL:
+We draw the list from one `README` file of `1.1 MB`.
+That `README` puts each key fact in flat `markdown` as an emoji.
+Those facts tell you if a server is official.
+They also name the language of its code.
+They tell you if it runs on your PC or calls a cloud API.
+A whole new site holds the grades of each server.
+No one can ask the list for each triple-A, `FOSS`, `Rust` server.
+That server must run on your PC and must not call a cloud API.
+Folks must still keep it up too.
+
+This site finds those servers with one URL:
 
 ```
 ?aaa=1&foss=yes&scope=local,!cloud&lang=rust&sort=pushed
 ```
 
-## What you can filter on
+## This list shows what each filter reads
 
-| Filter | Source | Notes |
-|---|---|---|
-| **Triple-A** and per-axis grades | Glama badge | licence / quality / maintenance |
-| Official | README `🎖️` | 183 servers |
-| Scope — local / cloud / embedded | README `☁️🏠📟` | one axis, not two |
-| Operating system | README `🍎🪟🐧` | |
-| Language | README emoji | 8 languages |
-| Licence (FOSS) | GitHub API | authoritative `license.spdx_id` |
-| Stars, last push | GitHub API | distribution-aware sliders |
-| Archived | GitHub API | hide dead projects |
-| Category | README `###` sections | 54 of them |
-| **Cost, rate limit** | *inferred* | see the caveat below |
+- The `Glama` badge feeds the **triple-A** filter and the three grades.
+- That badge grades the `licence`, `quality` and `maintenance` of each server.
+- The official filter reads the `🎖️` mark in the `README`.
+- The `README` marks 183 servers as official.
+- The scope filter reads the `☁️🏠📟` marks in the `README`.
+- The filter has three values, `local`, `cloud` and `embedded`.
+- One filter holds all three values, not two filters.
+- The `OS` filter reads the `🍎🪟🐧` marks in the `README`.
+- The language filter reads an emoji in the `README`.
+- The `README` has emoji for 8 languages.
+- The licence filter (`FOSS`) reads the `GitHub` API.
+- We trust its `license.spdx_id` field more than each other source.
+- The star and last push filters read the `GitHub` API.
+- Their bars know how the counts spread out.
+- The `archived` filter reads the `GitHub` API, so you can hide dead repos.
+- The group filter reads each `###` part of the `README`.
+- The `README` has 54 such parts.
+- The **cost and rate cap** filters read our own guess.
+- The note below tells you why you should not trust that guess.
 
-Licence, cost, rate limit, language, scope, OS and category are all
-**tri-state**: click once to include, twice to exclude, three times to clear.
-So `?cost=likely-free,unknown` is "free or unknown", and `?scope=local,!cloud`
-is "local but not cloud".
+Each of 7 filters has **three states**.
+You can set the licence, cost, rate cap, language, scope, `OS` and group so.
+One click lets a value in.
+Two clicks keep the value out.
+A third click wipes the choice.
+The URL `?cost=likely-free,unknown` keeps each free server and each one with no known cost.
+The URL `?scope=local,!cloud` keeps each local server but drops each cloud one.
 
-Also: fuzzy search, sorting on six keys, saved presets, export to
-JSON/CSV/Markdown, and keyboard shortcuts (`/` search, `a` triple-A, `?` help).
+The site has more tools too.
+A loose search shows you the near hits.
+You can sort the list on six keys.
+You can save a set of filters and load it back.
+You can save the list as `JSON`, `CSV` or `Markdown`.
+A few keys give you short cuts.
+The `/` key puts you in the search box.
+The `a` key turns the triple-A filter on or off.
+The `?` key shows the help.
 
-## Two caveats worth reading
+## These two notes need a close read
 
-**Cost and rate limit are guesses, not data.** Neither the awesome list nor
-Glama publishes them. They are inferred from each server's scope markers and
-description text, which is weak: 1,466 of 2,981 come out `unknown`. They render
-with a `~` prefix and a dashed border so they can never be mistaken for facts,
-and you can correct any of them in [`data/overrides.json`](data/overrides.json).
+**We guess the cost and the rate cap, and no source gives that data.**
+The source list does not post them, and `Glama` does not post them.
+We guess them from the scope marks of each server.
+We also read the text that sums up each server.
+That makes a weak guess.
+The guess marks 1,466 of 2,981 servers as not known (`unknown`).
+The site puts a `~` in front of each guess.
+It also draws a dash line round each guess.
+So no one can take a guess for a fact.
+You can fix each guess in [`data/overrides.json`](data/overrides.json).
 
-**About 12% of servers have no Glama grade at all.** An ungraded axis is
-*unknown*, not bad — it never satisfies a grade filter, and the UI says how many
-servers a grade filter cannot speak for, so an empty result is never mistaken
-for "none exist".
+**`Glama` gives no grade at all to about 12% of the servers.**
+We treat a blank grade as not known, not as bad.
+A blank grade never meets a grade filter.
+The page tells you the count of servers that a grade filter cannot judge.
+So you never take an empty list as proof that no such server lives.
 
-## How the data is built
+## These steps build the data
 
-`pnpm run build:data` joins three sources into `public/servers.json`:
+`pnpm run build:data` joins three kinds of data into `public/servers.json`:
 
-1. **The README** — structure, emoji markers, categories.
-2. **The GitHub API** — licence, stars, last push, archived. Authoritative,
-   unlike Glama's own licence field which is null for ~24% of servers.
-3. **Glama score badges** — the three letter grades.
+1. **The `README`** gives the shape, the emoji marks, and the groups.
+2. **The `GitHub` API** gives the licence, stars, last push, and the `archived` flag.
+   We trust its licence data.
+   The licence field of `Glama` holds `null` for about 24% of servers.
+3. **Each `Glama` score badge** gives three grades on the `A` to `F` scale.
 
-The result is a committed-at-build-time artifact rather than a live fetch:
-the browser cannot build it (CORS blocks both sources, and GitHub allows 60
-anonymous calls an hour against ~3,000 repos). Everything is cached under
-`data/cache/`, so a re-run is nearly free.
+We build the data file once and commit it.
+The browser does not pull it live.
+The browser cannot build the file.
+`CORS` blocks calls to both of them.
+`GitHub` lets a user with no sign in make just 60 calls an hour.
+The list holds about 3,000 repos.
+The `data/cache/` path keeps all the data that the build gets.
+So you can run the build once more at next to no cost.
 
-A few things that are less obvious than they look, all documented at their call
-sites:
+A few of these points need more care than they seem to.
+The code notes each one where it makes the call.
 
-- **Emoji must be matched on base codepoints.** One entry uses a bare `🎖`
-  with no variation selector; 963 of 964 Windows entries use a bare `🪟` and
-  exactly one adds `U+FE0F`. Matching literal emoji drops real data.
-- **A dash on a Glama badge means "ungraded", not "A−".** Glama has no
-  modifiers; the scale is A/B/C/D/F. See `scripts/lib/decode-badge.ts`.
-- **Badges are probed for every server**, derived from the GitHub slug when the
-  README does not link one. Only ~55% link a badge, but Glama grades ~88%.
-- **Glama's `/api/` is `Disallow`ed by robots.txt** and is never touched. The
-  badge endpoint the README already hotlinks is.
+- **The code must match each emoji on its base code point.**
+  One entry has a bare `🎖` with no `variation selector`.
+  Of 964 `Windows` entries, 963 have a bare `🪟`.
+  Just one entry adds the `U+FE0F` mark.
+  A match on the raw emoji drops real data.
+- **A dash on a `Glama` badge means "no grade", not `A−`.**
+  `Glama` has no `+` or `−` marks.
+  Its scale runs `A/B/C/D/F`.
+  The `scripts/lib/decode-badge.ts` file holds this code.
+- **The build tries the badge link of each server.**
+  If the `README` links no badge, the code makes one.
+  It builds that link from the `owner/repo` name on `GitHub`.
+  Just about 55% of the entries link a badge.
+  Yet `Glama` grades about 88% of them.
+- **The `robots.txt` file of `Glama` sets `Disallow` on `/api/`, so we never touch it.**
+  We do touch the badge link, since the `README` already shows it live.
 
-## Development
+## You can build and test the code
 
 ```bash
 pnpm install
-pnpm run lint       # astro check && eslint .
-pnpm test           # vitest
-pnpm run coverage   # 100% or it fails
-pnpm run build      # astro check && astro build
-pnpm run build:data # rebuild servers.json (needs `gh auth login`)
+pnpm run lint       # this step runs the `astro check && eslint .` check
+pnpm test           # this step runs the `vitest` tests
+pnpm run coverage   # this step needs 100% coverage, or it fails
+pnpm run build      # this step runs the `astro check && astro build` build
+pnpm run build:data # it builds `servers.json` again and needs `gh auth login`
 ```
 
-Node 24+ · Astro 7 · TypeScript 6 · Vitest 5 at 100% coverage · ESLint 10 with
-typescript-eslint `strictTypeChecked`, `unicorn/all`, sonarjs and perfectionist.
-Runtime dependencies: Astro (build only) and `@kuhyx/web-ui`. No UI framework.
+The code needs `Node 24+`, `Astro 7` and `TypeScript 6`.
+`Vitest 5` runs the tests and holds the code at 100% coverage.
+`ESLint 10` checks the code with `typescript-eslint` `strictTypeChecked`.
+It also checks the code with `unicorn/all`, `sonarjs` and `perfectionist`.
+At run time, the code needs just `Astro` (to build) and `@kuhyx/web-ui`.
+It needs no UI framework.
 
-TypeScript is pinned to 6.0 rather than 7.x because typescript-eslint requires
-`typescript <6.1.0`, and losing every type-aware rule would cost more than the
-Go-native compiler gains.
+We pin `TypeScript` at version `6.0`.
+We do not move it to `7.x`.
+The `typescript-eslint` tool needs `typescript <6.1.0`.
+With `7.x`, we would lose each rule that knows the types.
+That loss would cost more than the new `Go` build tool would gain.
 
-## Licence
+## The `MIT` licence sets the terms
 
-MIT. The underlying data belongs to
-[awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) (its
-contributors), GitHub, and [Glama](https://glama.ai/mcp).
+This code has the `MIT` licence.
+Three groups own the base data.
+
+- The [`awesome-mcp-servers`](https://github.com/punkpeye/awesome-mcp-servers) list owns one part.
+- The folks who add to that list own that part too.
+- `GitHub` owns one part.
+- [`Glama`](https://glama.ai/mcp) owns one part.

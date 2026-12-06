@@ -1,0 +1,21 @@
+# Words that this README needs. Each keeps one sense.
+lang: en
+terms:
+  filter:
+    forms: [filter, filters]
+    means: A filter hides each server that does not match a rule.
+  licence:
+    forms: [licence, licences]
+    means: A licence sets the terms for the use of a code base.
+  language:
+    forms: [language, languages]
+    means: A language names the kind of code that a server runs on.
+  emoji:
+    forms: [emoji]
+    means: An emoji draws a small sign in a line of text.
+  official:
+    forms: [official]
+    means: The firm that owns a tool also wrote its official server.
+  triple:
+    forms: [triple]
+    means: A triple-A server got an A in each of its three grades.
