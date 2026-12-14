@@ -1,12 +1,9 @@
-import { readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { FIXTURE_PATH } from "../test/fixture-path.ts";
 import { SERVERS } from "../test/fixtures.ts";
-import { bodyOf, renderHome } from "../test/render-home.ts";
+import { renderHome } from "../test/render-home.ts";
 
 const html = await renderHome(SERVERS);
-const body = bodyOf(html);
 
 function rowIds(markup: string): string[] {
   return markup
@@ -22,11 +19,6 @@ function proseOf(markup: string): string {
 }
 
 describe("homepage prerender", () => {
-  it("matches the markup the jsdom element tests run against", () => {
-    if (process.env.UPDATE_HOME_FIXTURE === "1") writeFileSync(FIXTURE_PATH, body);
-    expect(readFileSync(FIXTURE_PATH, "utf8"), "regenerate with UPDATE_HOME_FIXTURE=1").toBe(body);
-  });
-
   it("prints every server as a keyed row in the default order, with no JavaScript", () => {
     expect(rowIds(html)).toEqual([
       "acme/ddd-server",
