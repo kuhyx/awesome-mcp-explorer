@@ -4,12 +4,12 @@ import { getViteConfig } from "astro/config";
 // Node runs the pipeline, endpoints and Container renders; jsdom the elements.
 const config = getViteConfig({
   test: {
-    globalSetup: ["./src/test/global-setup.ts"],
     coverage: {
       exclude: ["src/test/**", "src/**/*.d.ts", "scripts/build-dataset.ts"],
       include: ["src/**/*.ts", "scripts/**/*.ts"],
       provider: "v8",
     },
+    globalSetup: ["./src/test/global-setup.ts"],
     projects: [
       {
         extends: true,
