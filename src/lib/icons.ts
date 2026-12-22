@@ -22,6 +22,7 @@ export const ICON_NAMES = [
   "download",
   "empty",
   "error",
+  "filter",
   "folder",
   "gauge",
   "grade",

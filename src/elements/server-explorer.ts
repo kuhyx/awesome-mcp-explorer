@@ -156,6 +156,11 @@ export class ServerExplorer extends HTMLElement {
         this.#update({ ...filter, hideArchived: !filter.hideArchived });
         break;
       }
+      case "toggle-filters": {
+        const isOpen = required(this, ".app").toggleAttribute("data-filters-open");
+        button.setAttribute("aria-expanded", String(isOpen));
+        break;
+      }
       default: {
         this.#update({ ...filter, official: !filter.official });
       }

@@ -1,4 +1,5 @@
 ---
+import { SITE_APP_BASE } from "../../scripts/lib/site/site-config.ts";
 /**
  * The result count ("shown / total"), sort keys, share link, reset and export.
  * Every control is an icon or glyph with its old caption as `aria-label`.
@@ -43,6 +44,13 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
   </div>
 
   <div class="statbar-actions">
+    {
+      SITE_APP_BASE !== undefined && (
+        <button aria-expanded="false" aria-label="Filters" class="chip icon-btn filters-btn" data-action="toggle-filters" title="Filters" type="button">
+          <Icon name="filter" />
+        </button>
+      )
+    }
     <button aria-label="Reset filters" class="chip icon-btn" data-action="reset" hidden title="Reset" type="button">
       <Icon name="reset" /><span class="badge" data-reset-count>0</span>
     </button>
