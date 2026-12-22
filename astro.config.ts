@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 import { realpathSync } from "node:fs";
 import path from "node:path";
 
-import { BASE_URL } from "./scripts/lib/site/site-config.ts";
+import { BASE_URL, SITE_APP_BASE } from "./scripts/lib/site/site-config.ts";
 
 // The AgentReady gate builds a temp copy whose node_modules is a symlink, so
 // Vite realpaths a dependency's .astro file out of the project root. Astro
@@ -29,6 +29,7 @@ const keepAstroDependenciesInRoot: Plugin = {
 // needs no rewrite rules. `site` comes from the one place the public address
 // lives, so canonical URLs and the sitemap never drift from it.
 export default defineConfig({
+  base: SITE_APP_BASE ?? "/",
   build: { format: "directory" },
   output: "static",
   site: BASE_URL,

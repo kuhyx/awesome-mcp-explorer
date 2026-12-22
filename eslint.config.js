@@ -17,7 +17,7 @@ import unicorn from "eslint-plugin-unicorn";
 import tseslint from "typescript-eslint";
 
 const config = tseslint.config(
-  { ignores: ["dist", "coverage", ".astro", "data/cache", "public/servers.json"] },
+  { ignores: ["build", "dist", "coverage", ".astro", "data/cache", "public/servers.json"] },
   { linterOptions: { reportUnusedDisableDirectives: "error" } },
 
   js.configs.recommended,

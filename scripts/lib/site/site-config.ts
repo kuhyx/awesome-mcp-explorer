@@ -12,7 +12,17 @@
  * and keeps the build path-agnostic, so `absoluteUrl` refuses a leading slash.
  */
 
-export const BASE_URL = "https://awesome-mcp-explorer.kuhy.duckdns.org/";
+/**
+ * Set by scripts/build_site_app.sh: the path of the copy published under
+ * https://kuhy.duckdns.org/apps/, or undefined for the normal build.
+ */
+export const SITE_APP_BASE: string | undefined =
+  process.env.SITE_APP === "1" ? process.env.SITE_BASE : undefined;
+
+export const BASE_URL =
+  SITE_APP_BASE === undefined
+    ? "https://awesome-mcp-explorer.kuhy.duckdns.org/"
+    : `https://kuhy.duckdns.org${SITE_APP_BASE}`;
 
 export const SITE_NAME = "MCP Explorer";
 

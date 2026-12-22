@@ -12,8 +12,9 @@ import type { HomeModel } from "../lib/servers-data.ts";
 
 import { HOME_PAGE } from "../../scripts/lib/site/pages.ts";
 import { linkResolver, renderBlocks } from "../../scripts/lib/site/render-html.ts";
-import { SITE_NAME } from "../../scripts/lib/site/site-config.ts";
+import { SITE_APP_BASE, SITE_NAME } from "../../scripts/lib/site/site-config.ts";
 import FilterBar from "./filter-bar.astro";
+import { PAGE_SIZE } from "../elements/paged-list-view.ts";
 import HelpLegend from "./help-legend.astro";
 import Icon from "./icon.astro";
 import PresetMenu from "./preset-menu.astro";
@@ -26,6 +27,9 @@ interface Props {
 }
 
 const { model } = Astro.props;
+// The site build keeps the page small for phones: <server-explorer> builds the
+// other rows from servers.json as they are scrolled to.
+const rows = SITE_APP_BASE === undefined ? model.rows : model.rows.slice(0, PAGE_SIZE);
 const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
 ---
 
@@ -55,7 +59,7 @@ const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
           <div aria-label="No servers match these filters" class="list-empty" data-empty hidden role="img">
             <Icon class="icon-empty" name="empty" />
           </div>
-          {model.rows.map((server) => <ServerRow server={server} />)}
+          {rows.map((server) => <ServerRow server={server} />)}
         </div>
       </div>
     </div>

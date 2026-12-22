@@ -2,6 +2,7 @@
 import type { Page } from "../../scripts/lib/site/pages.ts";
 
 import { headModel } from "../../scripts/lib/site/render-html.ts";
+import { SITE_APP_BASE } from "../../scripts/lib/site/site-config.ts";
 
 interface Props {
   /**
@@ -16,7 +17,7 @@ const { canonical, description, jsonLd, links, title } = headModel(page, { absol
 ---
 
 <!doctype html>
-<html lang="en">
+<html data-site-app={SITE_APP_BASE === undefined ? undefined : ""} lang="en">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />

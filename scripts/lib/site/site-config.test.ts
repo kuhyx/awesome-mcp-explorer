@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { absoluteUrl, BASE_URL, relativeHref } from "./site-config.ts";
 
@@ -28,5 +28,22 @@ describe("relativeHref", () => {
 
   it("passes external URLs through", () => {
     expect(relativeHref("about/", "https://glama.ai/mcp")).toBe("https://glama.ai/mcp");
+  });
+});
+
+describe("the site build", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("serves from the path the build script passes", async () => {
+    vi.stubEnv("SITE_APP", "1");
+    vi.stubEnv("SITE_BASE", "/apps/awesome-mcp-explorer/");
+    vi.resetModules();
+    const config = await import("./site-config.ts");
+
+    expect(config.SITE_APP_BASE).toBe("/apps/awesome-mcp-explorer/");
+    expect(config.BASE_URL).toBe("https://kuhy.duckdns.org/apps/awesome-mcp-explorer/");
   });
 });

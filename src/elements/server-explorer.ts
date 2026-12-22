@@ -29,6 +29,7 @@ import { required, requiredAs } from "./dom.ts";
 import { bindKeyboard } from "./keyboard.ts";
 import { ListView } from "./list-view.ts";
 import { loadServers } from "./load-servers.ts";
+import { PagedListView } from "./paged-list-view.ts";
 import { patchFacets, patchGrade, patchSliders, patchStat } from "./patch-controls.ts";
 import { readUrl, writeUrl } from "./url-sync.ts";
 
@@ -40,7 +41,9 @@ interface RangeDetail {
 export class ServerExplorer extends HTMLElement {
   #filter: FilterState = DEFAULT_FILTER;
   #isReady = false;
-  readonly #list = new ListView(this);
+  // The site build ships the first rows only; the paged list builds the rest.
+  readonly #list =
+    document.documentElement.dataset.siteApp === undefined ? new ListView(this) : new PagedListView(this);
   #presets: Preset[] = [];
   #pushed: readonly number[] = [];
   #servers: readonly Server[] = [];
@@ -81,6 +84,7 @@ export class ServerExplorer extends HTMLElement {
       return;
     }
     this.#servers = state.servers;
+    if (this.#list instanceof PagedListView) this.#list.setServers(state.servers);
     this.#stars = starValues(state.servers);
     this.#pushed = pushedValues(state.servers);
     this.#setSlider("stars", this.#stars, formatStars);

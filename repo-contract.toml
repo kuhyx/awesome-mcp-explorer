@@ -6,3 +6,14 @@
 dist = "dist"
 build = "pnpm run build"
 install = "pnpm install --frozen-lockfile"
+
+# [site_app]: the browser version served at kuhy.duckdns.org/apps
+# (rules: ~/src/utils/site_app/CLAUDE.md).
+[site_app]
+name = "awesome-mcp-explorer"
+title = "MCP Explorer"
+summary = "Search, filter and sort every server in awesome-mcp-servers by Glama grade, licence, language and activity."
+kind = "tool"
+build = "scripts/build_site_app.sh"
+dist = "build/site"
+limits = "The server data is a snapshot and is not refreshed live."
