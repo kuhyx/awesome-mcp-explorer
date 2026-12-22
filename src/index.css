@@ -708,13 +708,26 @@ body {
 /* Scoped to the /apps/ build (data-site-app): every control gets a 44px target,
  * and 16px inputs stop iOS from zooming in on focus. */
 @media (pointer: coarse) {
-  :root[data-site-app] :is(button.chip, select, input:not([type="range"])) {
+  :root[data-site-app]
+    :is(button.chip, .tri, .aaa-toggle, select, input:not([type="range"])) {
     min-width: 44px;
     min-height: 44px;
   }
 
   :root[data-site-app] :is(input, select) {
     font-size: 16px;
+  }
+
+  /* The shared slider draws 14px thumbs: widen what a finger can hit, not the look. */
+  :root[data-site-app] .slider-thumb::after {
+    content: "";
+    position: absolute;
+    inset: -17px;
+  }
+
+  /* That hit area reaches past the panel's edge: no sideways scroll for it. */
+  :root[data-site-app] .filters {
+    overflow-x: hidden;
   }
 
   :root[data-site-app] .row-name {
