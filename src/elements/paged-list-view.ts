@@ -66,7 +66,9 @@ export class PagedListView {
     }
   }
 
-  /** Puts the first `#limit` rows in the list; says whether anything moved. */
+  /**
+   * Puts the first `#limit` rows in the list; says whether anything moved.
+   */
   #fill(): boolean {
     const { end, list } = this.#all();
     const wanted = this.#ids.slice(0, this.#limit).flatMap((id) => this.#row(id) ?? []);

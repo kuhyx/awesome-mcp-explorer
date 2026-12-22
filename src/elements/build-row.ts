@@ -38,13 +38,15 @@ function icon(document: Document, name: IconName): SVGElement {
   return svg;
 }
 
-/** A glyph or icon that stands for words: spoken name, tooltip, image role. */
+/**
+ * A glyph or icon that stands for words: spoken name, tooltip, image role.
+ */
 function mark(
   document: Document,
-  [className, label, title]: readonly [string, string, string],
+  [classes, label, title]: readonly [string, string, string],
   ...children: Child[]
 ): HTMLElement {
-  return element(document, "span", { "aria-label": label, class: className, role: "img", title }, ...children);
+  return element(document, "span", { "aria-label": label, class: classes, role: "img", title }, ...children);
 }
 
 function head(document: Document, server: Server): HTMLElement {
@@ -58,8 +60,7 @@ function head(document: Document, server: Server): HTMLElement {
 }
 
 function chips(document: Document, server: Server): HTMLElement {
-  const chip = (className: string, text: string): HTMLElement =>
-    element(document, "span", { class: `chip ${className}` }, text);
+  const chip = (c: string, t: string): HTMLElement => element(document, "span", { class: `chip ${c}` }, t);
   const facts = [
     ["cost", server.cost, "coin", COST_LABELS[server.cost.value], COST_MARKS[server.cost.value], "Cost"],
     ["rateLimited", server.rateLimited, "gauge", RATE_LABELS[server.rateLimited.value], RATE_MARKS[server.rateLimited.value], "Rate-limit"],
@@ -84,39 +85,36 @@ function chips(document: Document, server: Server): HTMLElement {
   );
 }
 
+function gradeMark(document: Document, axis: (typeof GRADE_AXES)[number], grade: string | undefined): HTMLElement {
+  const label = `${axis}: ${grade ?? "not graded"}`;
+  return mark(
+    document,
+    [`grade grade-${grade ?? "ungraded"}`, label, AXIS_TIPS[axis]],
+    icon(document, AXIS_ICONS[axis]),
+    grade ?? "",
+  );
+}
+
 function grades(document: Document, { glama }: Server): HTMLElement {
   const marks =
     glama === null
       ? [mark(document, ["grade grade-none", "not on Glama", "Ungraded"], "∅")]
-      : GRADE_AXES.map((axis) =>
-          mark(
-            document,
-            [`grade grade-${glama[axis] ?? "ungraded"}`, `${axis}: ${glama[axis] ?? "not graded"}`, AXIS_TIPS[axis]],
-            icon(document, AXIS_ICONS[axis]),
-            glama[axis] ?? "",
-          ),
-        );
+      : GRADE_AXES.map((axis) => gradeMark(document, axis, glama[axis] ?? undefined));
   return element(document, "div", { class: "grades" }, ...marks);
 }
 
 function stats(document: Document, { gh }: Server): HTMLElement {
   const stars = `★ ${gh === null ? "?" : formatStars(gh.stars)}`;
   const spdx = gh?.spdx ?? null;
+  const age = gh === null ? null : element(document, "time", { class: "row-age", datetime: gh.pushedAt }, formatDate(gh.pushedAt));
   return element(
     document,
     "div",
     { class: "row-stats" },
     element(document, "span", { "aria-label": "GitHub stars", role: "img", title: "Stars" }, stars),
-    gh === null
+    age === null
       ? mark(document, ["foss-no", "repository gone", "Gone"], icon(document, "link-off"))
-      : element(
-          document,
-          "span",
-          { class: "row-pushed", title: "Updated" },
-          icon(document, "clock"),
-          " ",
-          element(document, "time", { class: "row-age", datetime: gh.pushedAt }, formatDate(gh.pushedAt)),
-        ),
+      : element(document, "span", { class: "row-pushed", title: "Updated" }, icon(document, "clock"), " ", age),
     spdx === null
       ? mark(document, ["foss-no", "No licence file: all rights reserved", "Proprietary"], "©")
       : element(document, "span", { class: `row-spdx ${gh?.isFoss === "yes" ? "foss-yes" : "foss-no"}` }, spdx),

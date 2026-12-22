@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 
+import { fixtureRows } from "../test/fixture-rows.ts";
 import { facts, makeServer, SERVERS } from "../test/fixtures.ts";
 import { fragmentOf } from "../test/html.ts";
 import { buildRow } from "./build-row.ts";
-import { fixtureRows } from "../test/fixture-rows.ts";
 
-/** Tags, sorted attributes and trimmed text: what a row is, minus whitespace. */
+/**
+ * Tags, sorted attributes and trimmed text: what a row is, minus whitespace.
+ */
 function shape(node: Node): unknown {
   if (node.nodeType === Node.TEXT_NODE) return node.textContent?.trim();
   const element = node as Element;

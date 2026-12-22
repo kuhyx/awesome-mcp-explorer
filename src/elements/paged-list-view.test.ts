@@ -7,14 +7,14 @@ import { PAGE_SIZE, PagedListView } from "./paged-list-view.ts";
 const SERVERS = Array.from({ length: PAGE_SIZE * 2 + 1 }, (_, index) => makeServer({ id: `acme/s${index}` }));
 const IDS = SERVERS.map((server) => server.id);
 
-let reachEnd: (isIntersecting: boolean) => void = () => {};
+const observer: { reachEnd: (isIntersecting: boolean) => void } = { reachEnd: () => {} };
 
 function build(): { root: HTMLElement; view: PagedListView } {
   vi.stubGlobal(
     "IntersectionObserver",
     class {
       public constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
-        reachEnd = (isIntersecting): void => {
+        observer.reachEnd = (isIntersecting): void => {
           callback([{ isIntersecting }]);
         };
       }
@@ -46,13 +46,13 @@ describe("PagedListView", () => {
 
     expect(shown(root)).toStrictEqual(IDS.slice(0, PAGE_SIZE));
 
-    reachEnd(false);
+    observer.reachEnd(false);
 
     expect(shown(root)).toHaveLength(PAGE_SIZE);
 
-    reachEnd(true);
-    reachEnd(true);
-    reachEnd(true);
+    observer.reachEnd(true);
+    observer.reachEnd(true);
+    observer.reachEnd(true);
 
     expect(shown(root)).toStrictEqual(IDS);
   });
