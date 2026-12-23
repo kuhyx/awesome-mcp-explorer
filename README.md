@@ -89,8 +89,7 @@ We guess them from the scope marks of each server.
 We also read the text that sums up each server.
 That makes a weak guess.
 The guess marks 1,466 of 2,981 servers as not known (`unknown`).
-The site puts a `~` in front of each guess.
-It also draws a dash line round each guess.
+The site draws a dash line round each guess.
 So no one can take a guess for a fact.
 You can fix each guess in [`data/overrides.json`](data/overrides.json).
 

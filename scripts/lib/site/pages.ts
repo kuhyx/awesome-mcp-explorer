@@ -81,7 +81,7 @@ export const ABOUT_PAGE: Page = {
     { kind: "heading", text: "Caveats" },
     {
       items: [
-        "**Cost and rate limit are guesses, not data.** They are inferred from scope markers and description text, shown with a `~` prefix, and about half come out `unknown`.",
+        "**Cost and rate limit are guesses, not data.** They are inferred from scope markers and description text, shown with a dashed outline, and about half come out `unknown`.",
         "**About 12% of servers have no Glama grade.** An ungraded axis is unknown, not bad: it never satisfies a grade filter.",
         "**A dash on a Glama badge means ungraded**, not A−. Glama's scale is A, B, C, D, F with no modifiers.",
       ],

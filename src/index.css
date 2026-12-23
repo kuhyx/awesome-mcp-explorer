@@ -358,7 +358,7 @@ body {
 
 /*
  * Inferred values look different on purpose. Cost and rate limits are guessed
- * from scope + description text; a dashed border and the ~ prefix keep them
+ * from scope + description text; a dashed border and italics keep them
  * visibly distinct from facts.
  */
 .chip-inferred {

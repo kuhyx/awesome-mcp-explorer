@@ -168,7 +168,7 @@ function isLocalOnly(scope: readonly Scope[]): boolean {
  *
  * The signal is weak by construction and the result is mostly `unknown` on
  * purpose: a confident-looking wrong answer is worse than an honest gap, and
- * the UI renders this field as `~likely paid` with an "inferred" tooltip.
+ * the UI draws this field with a dashed outline and says "inferred".
  *
  * Order matters: free phrases win over paid ones because they are negations of
  * them ("no api key" contains "api key").
