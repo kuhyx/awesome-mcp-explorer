@@ -13,7 +13,6 @@ import type { HomeModel } from "../lib/servers-data.ts";
 import { HOME_PAGE } from "../../scripts/lib/site/pages.ts";
 import { linkResolver, renderBlocks } from "../../scripts/lib/site/render-html.ts";
 import { SITE_APP_BASE, SITE_NAME } from "../../scripts/lib/site/site-config.ts";
-import { PAGE_SIZE } from "../elements/paged-list-view.ts";
 import FilterBar from "./filter-bar.astro";
 import HelpLegend from "./help-legend.astro";
 import Icon from "./icon.astro";
@@ -27,9 +26,11 @@ interface Props {
 }
 
 const { model } = Astro.props;
-// The site build keeps the page small for phones: <server-explorer> builds the
-// other rows from servers.json as they are scrolled to.
-const rows = SITE_APP_BASE === undefined ? model.rows : model.rows.slice(0, PAGE_SIZE);
+// The site build must draw from the first answer (14 KB packed, styles
+// included), so it ships as many rows as fit beside the styles.
+// <server-explorer> builds the others from servers.json.
+const FIRST_ROWS = 20;
+const rows = SITE_APP_BASE === undefined ? model.rows : model.rows.slice(0, FIRST_ROWS);
 const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
 ---
 
