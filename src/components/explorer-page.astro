@@ -29,7 +29,7 @@ const { model } = Astro.props;
 // The site build must draw from the first answer (14 KB packed, styles
 // included), so it ships as many rows as fit beside the styles.
 // <server-explorer> builds the others from servers.json.
-const FIRST_ROWS = 12;
+const FIRST_ROWS = 3;
 const rows = SITE_APP_BASE === undefined ? model.rows : model.rows.slice(0, FIRST_ROWS);
 const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
 ---
