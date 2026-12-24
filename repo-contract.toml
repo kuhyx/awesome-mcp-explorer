@@ -18,3 +18,6 @@ kind = "tool"
 build = "scripts/build_site_app.sh"
 dist = "build/site"
 limits = "The server data is a snapshot and is not refreshed live."
+
+[site_app.android]
+label = "McpFinder"
