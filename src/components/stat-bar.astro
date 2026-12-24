@@ -30,7 +30,7 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
         <button
           aria-label={`Sort by ${SORT_LABELS[key]}`}
           aria-pressed={key === DEFAULT_SORT.key ? "true" : "false"}
-          class:list={["chip", "icon-btn", { on: key === DEFAULT_SORT.key }]}
+          class="icon-btn"
           data-sort-key={key}
           title={SORT_TIPS[key]}
           type="button"
@@ -40,21 +40,21 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
         );
       })
     }
-    <button aria-label="Sort descending" class="chip icon-btn" data-action="sort-dir" title="Order" type="button">↓</button>
+    <button aria-label="Sort descending" class="icon-btn" data-action="sort-dir" title="Order" type="button">↓</button>
   </div>
 
   <div class="statbar-actions">
     {
       SITE_APP_BASE !== undefined && (
-        <button aria-expanded="false" aria-label="Filters" class="chip icon-btn filters-btn" data-action="toggle-filters" title="Filters" type="button">
+        <button aria-expanded="false" aria-label="Filters" class="icon-btn filters-btn" data-action="toggle-filters" title="Filters" type="button">
           <Icon name="filter" />
         </button>
       )
     }
-    <button aria-label="Reset filters" class="chip icon-btn" data-action="reset" hidden title="Reset" type="button">
+    <button aria-label="Reset filters" class="icon-btn" data-action="reset" hidden title="Reset" type="button">
       <Icon name="reset" /><span class="badge" data-reset-count>0</span>
     </button>
-    <button aria-label="Copy link" class="chip icon-btn copy-btn" data-action="copy" title="Copy" type="button">
+    <button aria-label="Copy link" class="icon-btn copy-btn" data-action="copy" title="Copy" type="button">
       <Icon class="when-idle" name="link" /><Icon class="when-copied" name="check" />
     </button>
     <label class="sort" title="Export">

@@ -79,22 +79,37 @@ export interface MergedEntry extends Omit<RawEntry, "category"> {
  *   - `#️⃣` (C#) is U+0023 U+FE0F U+20E3. Two entries omit the U+20E3 keycap.
  *     After stripping both suffixes every variant collapses to `#`.
  */
+const MEDAL = "\u{1F396}";
+const CARD_INDEX = "\u{1F4C7}";
+const SNAKE = "\u{1F40D}";
+const RACING_CAR = "\u{1F3CE}";
+const CRAB = "\u{1F980}";
+const HOT_BEVERAGE = "\u{2615}";
+const WAVE = "\u{1F30A}";
+const GEM = "\u{1F48E}";
+const CLOUD = "\u{2601}";
+const HOUSE = "\u{1F3E0}";
+const PAGER = "\u{1F4DF}";
+const APPLE = "\u{1F34E}";
+const WINDOW = "\u{1FA9F}";
+const PENGUIN = "\u{1F427}";
+
 const MARKERS = new Map<string, Marker>([
-  ["\u{1F396}", { kind: "official" }],
-  ["\u{1F4C7}", { kind: "language", value: "typescript" }],
-  ["\u{1F40D}", { kind: "language", value: "python" }],
-  ["\u{1F3CE}", { kind: "language", value: "go" }],
-  ["\u{1F980}", { kind: "language", value: "rust" }],
+  [MEDAL, { kind: "official" }],
+  [CARD_INDEX, { kind: "language", value: "typescript" }],
+  [SNAKE, { kind: "language", value: "python" }],
+  [RACING_CAR, { kind: "language", value: "go" }],
+  [CRAB, { kind: "language", value: "rust" }],
   ["#", { kind: "language", value: "csharp" }],
-  ["\u{2615}", { kind: "language", value: "java" }],
-  ["\u{1F30A}", { kind: "language", value: "cpp" }],
-  ["\u{1F48E}", { kind: "language", value: "ruby" }],
-  ["\u{2601}", { kind: "scope", value: "cloud" }],
-  ["\u{1F3E0}", { kind: "scope", value: "local" }],
-  ["\u{1F4DF}", { kind: "scope", value: "embedded" }],
-  ["\u{1F34E}", { kind: "os", value: "macos" }],
-  ["\u{1FA9F}", { kind: "os", value: "windows" }],
-  ["\u{1F427}", { kind: "os", value: "linux" }],
+  [HOT_BEVERAGE, { kind: "language", value: "java" }],
+  [WAVE, { kind: "language", value: "cpp" }],
+  [GEM, { kind: "language", value: "ruby" }],
+  [CLOUD, { kind: "scope", value: "cloud" }],
+  [HOUSE, { kind: "scope", value: "local" }],
+  [PAGER, { kind: "scope", value: "embedded" }],
+  [APPLE, { kind: "os", value: "macos" }],
+  [WINDOW, { kind: "os", value: "windows" }],
+  [PENGUIN, { kind: "os", value: "linux" }],
 ]);
 
 type Marker =

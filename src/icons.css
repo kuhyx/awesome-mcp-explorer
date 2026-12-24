@@ -77,10 +77,11 @@
   left: 0.6rem;
 }
 
+/* one-look: room inside the shared field for its icon and key cap. */
 .search-box .search {
   flex: 1;
   min-width: 0;
-  padding-inline: 2.1rem 2.2rem;
+  padding-inline: 2.4rem 2.2rem;
 }
 
 .search-box > .keycap {
@@ -88,6 +89,7 @@
   right: 0.6rem;
 }
 
+/* one-look: the library has no key cap. */
 .keycap {
   display: inline-grid;
   place-items: center;
@@ -105,29 +107,6 @@
 
 /* ---------- controls ---------- */
 
-/* An icon-only button still needs a target big enough to hit (and to see focus on). */
-.icon-btn {
-  justify-content: center;
-  min-width: 2rem;
-  min-height: 1.75rem;
-}
-
-.statbar .chip {
-  font-size: 0.85rem;
-}
-
-.badge {
-  min-width: 1.3em;
-  padding: 0 0.3em;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-fill);
-  font-size: 0.7rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
 .copy-btn .when-copied,
 .copy-btn[data-copied] .when-idle {
   display: none;
@@ -137,8 +116,8 @@
   display: inline;
 }
 
+/* one-look: the flash that says the link is on the clipboard. */
 .copy-btn[data-copied] {
-  border-color: var(--success);
   color: var(--success);
   animation: pulse 0.5s ease-out 2;
 }
@@ -153,10 +132,6 @@
   .copy-btn[data-copied] {
     animation: none;
   }
-}
-
-.preset-chip {
-  gap: 0.35rem;
 }
 
 .preset-mark {
@@ -207,15 +182,7 @@
 }
 
 .warn {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
-}
-
-.warn .icon {
-  color: var(--grade-c);
 }
 
 /* The package prints its caption as a word; the icon beside the slider replaces it. */
@@ -242,13 +209,8 @@
 /* ---------- states ---------- */
 
 .app-error {
-  display: grid;
-  place-items: center;
+  justify-content: center;
   margin: 1rem;
-  border: 1px solid var(--danger);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--danger) 14%, transparent);
-  color: var(--danger);
 }
 
 .list-empty {
@@ -260,10 +222,6 @@
 
 .row-archived {
   opacity: 0.55;
-}
-
-.chip-inferred {
-  font-style: normal;
 }
 
 .grade {

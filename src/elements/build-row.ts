@@ -52,15 +52,15 @@ function mark(
 function head(document: Document, server: Server): HTMLElement {
   const link = { class: "row-name", href: server.url, rel: "noreferrer", target: "_blank" };
   const node = element(document, "div", { class: "row-head" }, element(document, "a", link, server.id));
-  if (server.official) node.append(mark(document, ["chip chip-official", "Official implementation", "Official"], "🎖️"));
+  if (server.official) node.append(mark(document, ["pill is-info", "Official implementation", "Official"], "🎖️"));
   if (server.gh?.archived === true) {
-    node.append(mark(document, ["chip chip-dead", "Archived on GitHub", "Archived"], icon(document, "archive")));
+    node.append(mark(document, ["pill is-danger pill-dead", "Archived on GitHub", "Archived"], icon(document, "archive")));
   }
   return node;
 }
 
 function chips(document: Document, server: Server): HTMLElement {
-  const chip = (c: string, t: string): HTMLElement => element(document, "span", { class: `chip ${c}` }, t);
+  const pill = (c: string, t: string): HTMLElement => element(document, "span", { class: `pill ${c}` }, t);
   const facts = [
     ["cost", server.cost, "coin", COST_LABELS[server.cost.value], COST_MARKS[server.cost.value], "Cost"],
     ["rateLimited", server.rateLimited, "gauge", RATE_LABELS[server.rateLimited.value], RATE_MARKS[server.rateLimited.value], "Rate-limit"],
@@ -69,19 +69,19 @@ function chips(document: Document, server: Server): HTMLElement {
     document,
     "div",
     { class: "row-chips" },
-    ...server.languages.map((language) => chip("chip-lang", language)),
-    ...server.scope.map((scope) => chip("chip-scope", scope)),
+    ...server.languages.map((language) => pill("pill-lang", language)),
+    ...server.scope.map((scope) => pill("pill-scope", scope)),
     ...facts.map(([key, fact, name, label, glyph, fallback]) => {
       const isInferred = fact.source === "inferred";
       const tip = FACETS.find((facet) => facet.key === key)?.tip ?? fallback;
       return mark(
         document,
-        [`chip ${isInferred ? "chip-inferred" : "chip-fact"}`, isInferred ? `${label}, inferred` : label, tip],
+        [`pill ${isInferred ? "pill-inferred" : "pill-fact"}`, isInferred ? `${label}, inferred` : label, tip],
         icon(document, name),
         glyph,
       );
     }),
-    ...server.categories.map((category) => chip("chip-cat", category)),
+    ...server.categories.map((category) => pill("pill-cat", category)),
   );
 }
 

@@ -1,18 +1,8 @@
 /* ---------- the published browser copy, on touch screens ---------- */
 
-/* Scoped to the /apps/ build (data-site-app): every control gets a 44px target,
- * and 16px inputs stop iOS from zooming in on focus. */
+/* Scoped to the /apps/ build (data-site-app); the shared controls already are
+ * big enough for a finger. */
 @media (pointer: coarse) {
-  :root[data-site-app]
-    :is(button.chip, .tri, .aaa-toggle, select, input:not([type="range"])) {
-    min-width: 44px;
-    min-height: 44px;
-  }
-
-  :root[data-site-app] :is(input, select) {
-    font-size: 16px;
-  }
-
   /* The shared slider draws 14px thumbs: widen what a finger can hit, not the look. */
   :root[data-site-app] .slider-thumb::after {
     content: "";

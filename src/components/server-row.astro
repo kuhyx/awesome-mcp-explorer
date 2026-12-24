@@ -48,19 +48,19 @@ const facts = [
   <div class="row-main">
     <div class="row-head">
       <a class="row-name" href={server.url} rel="noreferrer" target="_blank">{server.id}</a>
-      {server.official && <span aria-label="Official implementation" class="chip chip-official" role="img" title="Official">🎖️</span>}
-      {isArchived && <span aria-label="Archived on GitHub" class="chip chip-dead" role="img" title="Archived"><Icon name="archive" /></span>}
+      {server.official && <span aria-label="Official implementation" class="pill is-info" role="img" title="Official">🎖️</span>}
+      {isArchived && <span aria-label="Archived on GitHub" class="pill is-danger pill-dead" role="img" title="Archived"><Icon name="archive" /></span>}
     </div>
     <p class="row-desc">{server.description}</p>
     <div class="row-chips">
-      {server.languages.map((language) => <span class="chip chip-lang">{language}</span>)}
-      {server.scope.map((scope) => <span class="chip chip-scope">{scope}</span>)}
+      {server.languages.map((language) => <span class="pill pill-lang">{language}</span>)}
+      {server.scope.map((scope) => <span class="pill pill-scope">{scope}</span>)}
       {
         facts.map(({ fact, icon, label, mark, tip }) => {
           return (
           <span
             aria-label={fact.source === "inferred" ? `${label}, inferred` : label}
-            class:list={["chip", fact.source === "inferred" ? "chip-inferred" : "chip-fact"]}
+            class:list={["pill", fact.source === "inferred" ? "pill-inferred" : "pill-fact"]}
             role="img"
             title={tip}
           >
@@ -70,7 +70,7 @@ const facts = [
           );
         })
       }
-      {server.categories.map((category) => <span class="chip chip-cat">{category}</span>)}
+      {server.categories.map((category) => <span class="pill pill-cat">{category}</span>)}
     </div>
   </div>
 

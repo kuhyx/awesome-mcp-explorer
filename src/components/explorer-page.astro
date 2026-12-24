@@ -29,7 +29,7 @@ const { model } = Astro.props;
 // The site build must draw from the first answer (14 KB packed, styles
 // included), so it ships as many rows as fit beside the styles.
 // <server-explorer> builds the others from servers.json.
-const FIRST_ROWS = 20;
+const FIRST_ROWS = 12;
 const rows = SITE_APP_BASE === undefined ? model.rows : model.rows.slice(0, FIRST_ROWS);
 const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
 ---
@@ -38,7 +38,7 @@ const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
   <Sprite />
   <server-explorer>
     <div class="app">
-      <header class="topbar">
+      <header class="top-bar topbar">
         <h1 class="brand"><Icon class="icon-logo" name="logo" /><span class="sr-only">{SITE_NAME}</span></h1>
         <div class="search-box">
           <Icon name="search" />
@@ -53,7 +53,7 @@ const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
       <div class="body">
         <FilterBar model={model} />
         <div class="list" data-list>
-          <div class="app-msg app-error" data-error hidden role="alert">
+          <div class="banner is-danger app-error" data-error hidden role="alert">
             <Icon class="icon-xl" name="error" />
             <span class="sr-only" data-error-detail></span>
           </div>

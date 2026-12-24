@@ -9,6 +9,12 @@ import {
   parseRepositoryUrl,
 } from "./parse-readme.ts";
 
+// Spellings the eye can not tell apart, so they are written as code points.
+const BARE_MEDAL = "\u{1F396}";
+const VARIATION_SELECTOR = "\u{FE0F}";
+const WINDOW = "\u{1FA9F}";
+const WINDOWS_SELECTED = `${WINDOW}${VARIATION_SELECTOR}`;
+
 /**
  * Wraps entry lines in the section heading the parser requires.
  */
@@ -103,13 +109,13 @@ describe("parseReadme markers (real-world edge cases)", () => {
   });
 
   it("accepts a bare 🎖 with no variation selector (line/line-bot-mcp-server)", () => {
-    const entry = only("- [a/b](https://github.com/a/b) \u{1F396} 📇 ☁️ - Desc.");
+    const entry = only(`- [a/b](https://github.com/a/b) ${BARE_MEDAL} 📇 ☁️ - Desc.`);
     expect(entry.official).toBe(true);
     expect(entry.languages).toEqual(["typescript"]);
   });
 
   it("accepts a 🪟 with a variation selector (the 1-in-964 spelling)", () => {
-    const entry = only("- [a/b](https://github.com/a/b) 📇 \u{1FA9F}\u{FE0F} - Desc.");
+    const entry = only(`- [a/b](https://github.com/a/b) 📇 ${WINDOWS_SELECTED} - Desc.`);
     expect(entry.os).toEqual(["windows"]);
   });
 
@@ -139,7 +145,9 @@ describe("parseReadme markers (real-world edge cases)", () => {
   });
 
   it("accepts a C# marker missing its keycap (anythink-cloud/anythink-cli)", () => {
-    const entry = only("- [a/b](https://github.com/a/b) #\u{FE0F} ☁️ 🍎 - Build and run.");
+    const entry = only(
+      `- [a/b](https://github.com/a/b) #${VARIATION_SELECTOR} ☁️ 🍎 - Build and run.`,
+    );
     expect(entry.languages).toEqual(["csharp"]);
     expect(entry.scope).toEqual(["cloud"]);
   });

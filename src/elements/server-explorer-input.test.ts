@@ -99,7 +99,7 @@ describe("presets", () => {
     expect(screen.getByLabelText("Preset name")).toHaveValue("");
     expect(save).toBeDisabled();
     const saved = screen.getByRole("button", { name: "My rust" });
-    expect(saved).toHaveClass("on");
+    expect(saved.closest(".preset-saved")).not.toBeNull();
     expect(globalThis.localStorage.getItem("awesome-mcp-explorer:presets")).toContain("My rust");
 
     await user.click(screen.getByRole("button", { name: "Reset filters" }));

@@ -14,9 +14,9 @@
 const CONTENT_SELECTORS = [
   ".row-name",
   ".row-desc",
-  ".chip-cat",
-  ".chip-lang",
-  ".chip-scope",
+  ".pill-cat",
+  ".pill-lang",
+  ".pill-scope",
   ".row-spdx",
   '[data-facet="categories"] .tri-name',
   "[data-saved] [data-preset]",

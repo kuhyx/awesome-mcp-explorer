@@ -1,6 +1,6 @@
 {
   "name": "awesome-mcp-explorer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Power-user filter/sort explorer for punkpeye/awesome-mcp-servers, enriched with Glama grades and GitHub metadata.",
@@ -16,13 +16,14 @@
     "check": "astro check",
     "lint": "astro check && eslint .",
     "test": "vitest run",
+    "verify": "astro check && eslint . && vitest run && astro build",
     "coverage": "vitest run --coverage",
     "build:data": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} node --experimental-strip-types scripts/build-dataset.ts"
   },
   "dependencies": {
     "@kuhyx/kuhy-credit": "github:kuhyx/utils#kuhy-credit-v0.3.0&path:kuhy_credit/web",
-    "@kuhyx/web-ui": "github:kuhyx/utils#web_ui-v0.5.0&path:/web_ui",
-    "astro": "7.5.2"
+    "@kuhyx/web-ui": "github:kuhyx/utils#web_ui-v0.6.4&path:/web_ui",
+    "astro": "7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
@@ -41,7 +42,7 @@
     "eslint-plugin-unicorn": "81.0.2",
     "jsdom": "31.3.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "vitest": "5.1.2"
   }
 }

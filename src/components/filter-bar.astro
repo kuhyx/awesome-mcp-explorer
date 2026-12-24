@@ -34,7 +34,7 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
     <button aria-label="Official only" aria-pressed="false" class="chip" data-action="toggle-official" type="button">
       <span aria-hidden="true">🎖️</span> <span class="tri-count" data-count="official">{facets.official}</span>
     </button>
-    <button aria-label="Hide archived" aria-pressed="false" class="chip icon-btn" data-action="toggle-archived" title="Archived" type="button">
+    <button aria-label="Hide archived" aria-pressed="false" class="chip" data-action="toggle-archived" title="Archived" type="button">
       <Icon name="archive" />
     </button>
   </fieldset>

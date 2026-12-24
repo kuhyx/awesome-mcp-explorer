@@ -37,6 +37,6 @@ describe("buildRow", () => {
 
     expect(row.className).toBe("row row-archived");
     expect(row.querySelector('[aria-label="quality: not graded"]')).not.toBeNull();
-    expect(fragmentOf(row.outerHTML).querySelector(".chip-dead")).not.toBeNull();
+    expect(fragmentOf(row.outerHTML).querySelector(".pill-dead")).not.toBeNull();
   });
 });

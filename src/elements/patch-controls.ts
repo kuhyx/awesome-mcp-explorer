@@ -14,7 +14,6 @@ import { required, requiredAs, setNumberAttribute } from "./dom.ts";
 
 function setPressed(button: Element, isOn: boolean): void {
   button.setAttribute("aria-pressed", String(isOn));
-  button.classList.toggle("on", isOn);
 }
 
 function patchTriGroup(
@@ -28,7 +27,7 @@ function patchTriGroup(
     const state = stateOf(select, option);
     const count = counts.get(option) ?? 0;
     names.set(option, name);
-    button.setAttribute("class", `tri tri-${state}`);
+    button.setAttribute("class", `chip tri tri-${state}`);
     button.setAttribute("aria-label", `${name}: ${state}`);
     button.setAttribute("aria-pressed", String(state !== "off"));
     button.disabled = count === 0 && state === "off";

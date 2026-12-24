@@ -30,7 +30,7 @@ const coverages = Object.entries(COVERAGE_LABELS) as [GradeCoverage, string][];
 <fieldset aria-label="Glama grade" class="facet" data-grade>
   <legend title="Grade"><Icon name="grade" /></legend>
 
-  <button aria-label="Triple-A only" aria-pressed="false" class="aaa-toggle" data-action="toggle-aaa" type="button">
+  <button aria-label="Triple-A only" aria-pressed="false" class="chip aaa-toggle" data-action="toggle-aaa" type="button">
     <span class="aaa-mark">AAA</span>
     <span class="tri-count" data-count="aaa">{facets.tripleA}</span>
   </button>
@@ -64,7 +64,7 @@ const coverages = Object.entries(COVERAGE_LABELS) as [GradeCoverage, string][];
     }
   </div>
 
-  <div class="warn" data-ungraded hidden role="status">
+  <div class="banner is-warning warn" data-ungraded hidden role="status">
     <Icon name="warning" /> <span data-ungraded-text></span>
   </div>
 </fieldset>

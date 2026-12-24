@@ -34,21 +34,13 @@
   box-sizing: border-box;
 }
 
-/* Author display rules (.row, .chip, ...) would otherwise beat the UA's
- * [hidden] and leave "hidden" rows on screen. */
-[hidden] {
-  display: none !important;
-}
-
 server-explorer {
   display: contents;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
 }
 
 .app {
@@ -57,39 +49,15 @@ body {
   height: 100vh;
 }
 
-.app-msg {
-  padding: 3rem;
-  text-align: center;
-  color: var(--text-muted);
-}
-
 /* ---------- top bar ---------- */
 
 .topbar {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
   flex-wrap: wrap;
-  padding: 0.6rem 1rem;
-  background: var(--surface-1);
-  border-bottom: 1px solid var(--border);
 }
 
+/* The shared bar pushes all else to the end: here the search sits by the logo. */
 .topbar h1 {
   margin: 0;
-  font-size: 1rem;
-  white-space: nowrap;
-}
-
-.search {
-  /* Constant width: it must not resize as sibling controls come and go. */
-  flex: 0 0 22rem;
-  padding: 0.45rem 0.7rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: inherit;
-  font: inherit;
 }
 
 .presets {
@@ -108,10 +76,6 @@ body {
   display: inline-flex;
 }
 
-.preset-del {
-  padding-inline: 0.35rem;
-}
-
 .preset-save {
   display: flex;
   gap: 0.25rem;
@@ -119,12 +83,6 @@ body {
 
 .preset-save input {
   width: 9rem;
-  padding: 0.25rem 0.45rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--bg);
-  color: inherit;
-  font: inherit;
 }
 
 /* ---------- stat bar ---------- */
@@ -135,7 +93,6 @@ body {
   align-items: center;
   flex-wrap: wrap;
   padding: 0.45rem 1rem;
-  background: var(--surface-1);
   border-bottom: 1px solid var(--border);
   font-size: 0.85rem;
 }
@@ -150,15 +107,6 @@ body {
   gap: 0.35rem;
   align-items: center;
   color: var(--text-muted);
-}
-
-.sort select {
-  padding: 0.2rem 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
 }
 
 .statbar-actions {
@@ -200,7 +148,7 @@ body {
   margin: 0 0 0.85rem;
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--border);
-  border-radius: 7px;
+  border-radius: var(--radius-md);
 }
 
 /*
@@ -247,41 +195,22 @@ body {
 .facet-options {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: var(--space-2);
 }
 
 /* ---------- tri-state ---------- */
 
 /*
- * A fixed height, not a min-height.
- *
- * The requirement is that a row sits in the exact same place to be clicked no
- * matter its state, so nothing inside it may influence its size: a glyph whose
- * font falls back differently per machine, or a long name wrapping to a second
- * line, would both move every row below it mid-click.
+ * A tri-state option is a shared chip, one per line, so a row has one height
+ * whatever its state: the name never wraps and the glyph has its own box.
  */
 .tri {
-  display: flex;
-  gap: 0.45rem;
-  align-items: center;
-  height: 1.85rem;
-  padding: 0 0.35rem;
-  border: 0;
-  border-radius: 5px;
-  background: none;
-  color: inherit;
-  font: inherit;
+  justify-content: flex-start;
   text-align: left;
-  cursor: pointer;
 }
 
-.tri:hover:not(:disabled) {
-  background: var(--bg);
-}
-
-.tri:disabled {
-  opacity: 0.35;
-  cursor: default;
+.facet > .chip {
+  vertical-align: top;
 }
 
 /*
@@ -297,14 +226,6 @@ body {
   width: 1em;
   height: 1em;
   line-height: 1;
-}
-
-.tri-include .tri-glyph {
-  color: var(--grade-a);
-}
-
-.tri-exclude .tri-glyph {
-  color: var(--grade-d);
 }
 
 .tri-name {
@@ -324,90 +245,34 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- chips ---------- */
-
-.chip {
-  display: inline-flex;
-  gap: 0.3rem;
-  align-items: center;
-  padding: 0.16rem 0.45rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 0.74rem;
-  cursor: pointer;
+/* one-look: the muted count and the grade colour of the AAA mark cannot be read on the accent fill. */
+[aria-pressed="true"] :is(.tri-count, .aaa-mark) {
+  border-color: currentcolor;
+  color: inherit;
 }
 
-.chip.on {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.chip:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
+/* ---------- chips and pills ---------- */
 
 .coverage-row {
   display: flex;
-  gap: 0.3rem;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 /*
  * Inferred values look different on purpose. Cost and rate limits are guessed
- * from scope + description text; a dashed border and italics keep them
- * visibly distinct from facts.
+ * from scope + description text, and must stay distinct from facts.
  */
-.chip-inferred {
+/* one-look: a guess carries a dashed outline; the library has no such pill. */
+.pill-inferred {
   border-style: dashed;
-  font-style: italic;
-}
-
-.chip-fact {
-  border-style: solid;
-  border-color: var(--accent);
-}
-
-.chip-official {
-  border-color: var(--grade-c);
-  color: var(--grade-c);
-}
-
-.chip-dead {
-  border-color: var(--grade-d);
-  color: var(--grade-d);
-}
-
-.chip-scope {
-  border-color: var(--accent);
-}
-
-.chip-cat {
-  opacity: 0.75;
 }
 
 /* ---------- triple-A toggle ---------- */
 
 .aaa-toggle {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+  justify-content: flex-start;
   width: 100%;
-  padding: 0.4rem 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg);
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.aaa-toggle.on {
-  border-color: var(--grade-a);
-  background: color-mix(in srgb, var(--grade-a) 12%, transparent);
 }
 
 .aaa-mark {
@@ -422,8 +287,9 @@ body {
 
 .grade-axes {
   display: flex;
-  gap: 0.35rem;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
   margin: 0.5rem 0;
 }
 
@@ -435,21 +301,8 @@ body {
   font-size: 0.72rem;
 }
 
-.grade-axis select {
-  padding: 0.1rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-}
-
 .warn {
-  margin: 0.5rem 0 0;
-  padding: 0.4rem 0.5rem;
-  border-left: 3px solid var(--grade-c);
-  background: color-mix(in srgb, var(--grade-c) 10%, transparent);
-  font-size: 0.72rem;
+  margin-top: var(--space-2);
 }
 
 /* Slider styling ships with the component: @kuhyx/web-ui/range-slider.css */
@@ -521,10 +374,6 @@ body {
   display: flex;
   gap: 0.25rem;
   flex-wrap: wrap;
-}
-
-.row-chips .chip {
-  cursor: default;
 }
 
 .row-meta {
@@ -609,16 +458,7 @@ body {
   bottom: 1rem;
   z-index: 10;
   max-width: 22rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface-1);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
-}
-
-.help h2 {
-  margin: 0 0 0.4rem;
-  font-size: 0.95rem;
+  padding: var(--space-3);
 }
 
 .help dl {
@@ -676,10 +516,6 @@ body {
     flex: none;
     overflow: visible;
     contain: none;
-  }
-
-  .search {
-    flex: 1 1 100%;
   }
 
   .presets {
