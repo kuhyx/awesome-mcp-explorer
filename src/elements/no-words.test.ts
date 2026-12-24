@@ -57,10 +57,8 @@ describe("no chrome words in any runtime state", () => {
   });
 
   it("empty result", async () => {
+    globalThis.history.replaceState(null, "", "/?q=aaa&lang=!typescript,!rust&min=quality:A");
     await mountHome();
-    const input = document.querySelector<HTMLInputElement>("[data-search]")!;
-    input.value = "zzz-no-match";
-    fireEvent.input(input);
     expect(document.querySelector("[data-empty]")).not.toHaveAttribute("hidden");
     expect(strayWords()).toEqual([]);
   });

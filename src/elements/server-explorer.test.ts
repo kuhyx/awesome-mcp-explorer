@@ -98,15 +98,22 @@ describe("search", () => {
     expect(search()).toBe("");
   });
 
-  it("shows the empty message when nothing matches", async () => {
+  it("keeps the closest server when no name matches", async () => {
     const user = userEvent.setup();
     await mountHome();
     await user.type(screen.getByRole("searchbox"), "zzzzqqq");
+    expect(visibleIds()).toHaveLength(1);
+  });
+
+  it("shows the empty message when the filters leave nothing", async () => {
+    const user = userEvent.setup();
+    globalThis.history.replaceState(null, "", "/?q=aaa&lang=!typescript,!rust&min=quality:A");
+    await mountHome();
     expect(visibleIds()).toEqual([]);
     const empty = screen.getByLabelText("No servers match these filters");
     expect(empty).toBeVisible();
     expect(empty).toHaveTextContent("");
-    await user.clear(screen.getByRole("searchbox"));
+    await user.click(tri("TS/JS: exclude"));
     expect(empty).not.toBeVisible();
   });
 });

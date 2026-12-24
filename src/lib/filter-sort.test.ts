@@ -45,10 +45,8 @@ describe("passesFilters", () => {
     expect(passesFilters(server(), DEFAULT_FILTER)).toBe(true);
   });
 
-  it("searches the id and the description", () => {
-    expect(passesFilters(server(), filter({ query: "acme" }))).toBe(true);
-    expect(passesFilters(server(), filter({ query: "server" }))).toBe(true);
-    expect(passesFilters(server(), filter({ query: "zzz" }))).toBe(false);
+  it("leaves the query to applyFilterSort", () => {
+    expect(passesFilters(server(), filter({ query: "zzz" }))).toBe(true);
   });
 
   it("filters on official", () => {

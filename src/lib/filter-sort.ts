@@ -1,4 +1,4 @@
-import { fuzzyMatch } from "@kuhyx/web-ui";
+import { fuzzyFilter } from "@kuhyx/ts-core";
 
 /**
  * The filter/sort engine: pure, React-free, and the whole reason the app can
@@ -69,7 +69,7 @@ export interface FilterState {
    */
   readonly pushedAfter: null | number;
   /**
-   * Fuzzy subsequence query over name, owner and description.
+   * Search over name, owner and description that forgives typos.
    */
   readonly query: string;
   readonly rateLimited: TriSelect<Tri>;
@@ -165,10 +165,12 @@ function passesGithub(server: Server, filter: FilterState): boolean {
   return true;
 }
 
+/**
+ * Every constraint but the query, which {@link applyFilterSort} applies to
+ * the whole list.
+ */
 export function passesFilters(server: Server, filter: FilterState): boolean {
-  const haystack = `${server.id} ${server.description}`;
   return (
-    fuzzyMatch(filter.query, haystack) &&
     (!filter.official || server.official) &&
     passesTri(server.languages, filter.languages) &&
     passesTri(server.scope, filter.scope) &&
@@ -257,14 +259,15 @@ function compare(a: Server, b: Server, sort: SortState): number {
 }
 
 /**
- * Filters then sorts. Pure: returns a new array, mutates nothing.
+ * Filters then sorts. Pure: returns a new array, mutates nothing. A query never
+ * empties the list: with no match, the closest server stays.
  */
 export function applyFilterSort(
   servers: readonly Server[],
   filter: FilterState,
   sort: SortState,
 ): Server[] {
-  return servers
-    .filter((server) => passesFilters(server, filter))
+  const passed = servers.filter((server) => passesFilters(server, filter));
+  return fuzzyFilter(filter.query, passed, (server) => [server.id, server.description])
     .toSorted((a, b) => compare(a, b, sort));
 }
