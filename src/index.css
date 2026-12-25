@@ -146,9 +146,8 @@ body {
 .facet {
   min-inline-size: 0;
   margin: 0 0 0.85rem;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
+  padding: 0;
+  border: 0;
 }
 
 /*
@@ -245,10 +244,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* one-look: the muted count and the grade colour of the AAA mark cannot be read on the accent fill. */
-[aria-pressed="true"] :is(.tri-count, .aaa-mark) {
-  border-color: currentcolor;
+/* The muted count and the grade colour cannot be read on the accent fill. */
+[aria-pressed="true"] .tri-count {
   color: inherit;
+}
+
+[aria-pressed="true"] .aaa-mark {
+  --tone: currentcolor;
 }
 
 /* ---------- chips and pills ---------- */
@@ -259,15 +261,6 @@ body {
   flex-wrap: wrap;
 }
 
-/*
- * Inferred values look different on purpose. Cost and rate limits are guessed
- * from scope + description text, and must stay distinct from facts.
- */
-/* one-look: a guess carries a dashed outline; the library has no such pill. */
-.pill-inferred {
-  border-style: dashed;
-}
-
 /* ---------- triple-A toggle ---------- */
 
 .aaa-toggle {
@@ -276,13 +269,7 @@ body {
 }
 
 .aaa-mark {
-  padding: 0 0.3rem;
-  border: 2px solid var(--grade-a);
-  border-radius: 4px;
-  color: var(--grade-a);
-  font-weight: 700;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  --tone: var(--grade-a);
 }
 
 .grade-axes {
@@ -386,49 +373,24 @@ body {
   justify-content: flex-end;
 }
 
-.grade {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 2px solid var(--grade-none);
-  border-radius: 4px;
-  color: var(--grade-none);
-  font-weight: 700;
-  font-size: 0.72rem;
-}
-
 .grade-A {
-  border-color: var(--grade-a);
-  color: var(--grade-a);
+  --tone: var(--grade-a);
 }
 
 .grade-B {
-  border-color: var(--grade-b);
-  color: var(--grade-b);
+  --tone: var(--grade-b);
 }
 
 .grade-C {
-  border-color: var(--grade-c);
-  color: var(--grade-c);
+  --tone: var(--grade-c);
 }
 
 .grade-D {
-  border-color: var(--grade-d);
-  color: var(--grade-d);
+  --tone: var(--grade-d);
 }
 
 .grade-F {
-  border-color: var(--grade-f);
-  color: var(--grade-f);
-}
-
-.grade-none {
-  width: auto;
-  padding: 0 0.4rem;
-  border-style: dashed;
-  font-weight: 400;
-  font-size: 0.68rem;
+  --tone: var(--grade-f);
 }
 
 .row-stats {

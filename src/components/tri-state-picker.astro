@@ -7,7 +7,7 @@
  *
  * The heading is the facet's icon; an option shows its proper-noun name
  * (Rust, macOS) or, for generated values, the facet icon plus a glyph, drawn
- * dashed when the value is inferred rather than published.
+ * with a hollow dot when the value is inferred rather than published.
  */
 import type { FacetOption } from "../lib/facet-defs.ts";
 import type { IconName } from "../lib/icons.ts";
@@ -53,6 +53,7 @@ const { counts, facet, icon, inferred = false, label, options, tip } = Astro.pro
               <span class="tri-name">{option.name}</span>
             ) : (
               <span class:list={["tri-mark", { "tri-inferred": inferred }]}>
+                {inferred && <span aria-hidden="true" class="dot is-hollow" />}
                 <Icon name={icon} />
                 {option.mark}
               </span>

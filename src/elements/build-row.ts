@@ -77,6 +77,7 @@ function chips(document: Document, server: Server): HTMLElement {
       return mark(
         document,
         [`pill ${isInferred ? "pill-inferred" : "pill-fact"}`, isInferred ? `${label}, inferred` : label, tip],
+        ...(isInferred ? [element(document, "span", { "aria-hidden": "true", class: "dot is-hollow" })] : []),
         icon(document, name),
         glyph,
       );
@@ -89,7 +90,7 @@ function gradeMark(document: Document, axis: (typeof GRADE_AXES)[number], grade:
   const label = `${axis}: ${grade ?? "not graded"}`;
   return mark(
     document,
-    [`grade grade-${grade ?? "ungraded"}`, label, AXIS_TIPS[axis]],
+    [`grade grade-${grade ?? "ungraded"} pill has-tone`, label, AXIS_TIPS[axis]],
     icon(document, AXIS_ICONS[axis]),
     grade ?? "",
   );
@@ -98,7 +99,7 @@ function gradeMark(document: Document, axis: (typeof GRADE_AXES)[number], grade:
 function grades(document: Document, { glama }: Server): HTMLElement {
   const marks =
     glama === null
-      ? [mark(document, ["grade grade-none", "not on Glama", "Ungraded"], "∅")]
+      ? [mark(document, ["grade grade-none pill has-tone", "not on Glama", "Ungraded"], "∅")]
       : GRADE_AXES.map((axis) => gradeMark(document, axis, glama[axis] ?? undefined));
   return element(document, "div", { class: "grades" }, ...marks);
 }

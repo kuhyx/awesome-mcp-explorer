@@ -3,8 +3,8 @@
  * One server in the list.
  *
  * Cost and rate-limiting are *inferred* from the README's scope markers and
- * description text, so those chips render dashed; a value from
- * `data/overrides.json` is a checked fact and renders solid. An inferred value
+ * description text, so those chips carry a hollow dot; a value from
+ * `data/overrides.json` is a checked fact and has none. An inferred value
  * must never be mistaken for a fact.
  *
  * Only content is printed as text (name, description, languages, scope,
@@ -64,6 +64,7 @@ const facts = [
             role="img"
             title={tip}
           >
+            {fact.source === "inferred" && <span aria-hidden="true" class="dot is-hollow" />}
             <Icon name={icon} />
             {mark}
           </span>
@@ -78,13 +79,13 @@ const facts = [
     <div class="grades">
       {
         glama === null ? (
-          <span aria-label="not on Glama" class="grade grade-none" role="img" title="Ungraded">∅</span>
+          <span aria-label="not on Glama" class="grade grade-none pill has-tone" role="img" title="Ungraded">∅</span>
         ) : (
           GRADE_AXES.map((axis) => {
             return (
             <span
               aria-label={`${axis}: ${glama[axis] ?? "not graded"}`}
-              class={`grade grade-${glama[axis] ?? "ungraded"}`}
+              class={`grade grade-${glama[axis] ?? "ungraded"} pill has-tone`}
               role="img"
               title={AXIS_TIPS[axis]}
             >
