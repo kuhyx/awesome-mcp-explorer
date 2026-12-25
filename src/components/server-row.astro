@@ -44,7 +44,7 @@ const facts = [
 ] as const;
 ---
 
-<article class:list={["row", { "row-archived": isArchived }]} data-id={server.id}>
+<article class:list={["row", { "row-archived": isArchived }, "card"]} data-id={server.id}>
   <div class="row-main">
     <div class="row-head">
       <a class="row-name" href={server.url} rel="noreferrer" target="_blank">{server.id}</a>

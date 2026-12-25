@@ -126,7 +126,7 @@ export function buildRow(server: Server, document: Document): HTMLElement {
   return element(
     document,
     "article",
-    { class: isArchived ? "row row-archived" : "row", "data-id": server.id },
+    { class: isArchived ? "row row-archived card" : "row card", "data-id": server.id },
     element(
       document,
       "div",

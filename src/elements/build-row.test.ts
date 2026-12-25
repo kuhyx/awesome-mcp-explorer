@@ -35,7 +35,7 @@ describe("buildRow", () => {
       document,
     );
 
-    expect(row.className).toBe("row row-archived");
+    expect(row.className).toBe("row row-archived card");
     expect(row.querySelector('[aria-label="quality: not graded"]')).not.toBeNull();
     expect(fragmentOf(row.outerHTML).querySelector(".pill-dead")).not.toBeNull();
   });
