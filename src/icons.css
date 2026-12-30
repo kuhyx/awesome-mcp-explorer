@@ -179,8 +179,11 @@
 /* ---------- states ---------- */
 
 .app-error {
-  justify-content: center;
   margin: 1rem;
+}
+
+.app-error > .list-row {
+  justify-content: center;
 }
 
 .list-empty {

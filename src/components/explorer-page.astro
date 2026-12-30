@@ -53,9 +53,11 @@ const prose = renderBlocks(HOME_PAGE.blocks, linkResolver(HOME_PAGE));
       <div class="body">
         <FilterBar model={model} />
         <div class="list" data-list>
-          <div class="banner is-danger app-error" data-error hidden role="alert">
-            <Icon class="icon-xl" name="error" />
-            <span class="sr-only" data-error-detail></span>
+          <div class="card app-error" data-error hidden role="alert">
+            <div class="list-row is-danger">
+              <Icon class="icon-xl" name="error" />
+              <span class="sr-only" data-error-detail></span>
+            </div>
           </div>
           <div aria-label="No servers match these filters" class="list-empty" data-empty hidden role="img">
             <Icon class="icon-empty" name="empty" />
