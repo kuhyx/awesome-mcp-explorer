@@ -280,6 +280,8 @@ body {
 
 .aaa-toggle {
   justify-content: flex-start;
+  /* The pill inside is the higher one: with the chip's own padding it made the chip 38 px. */
+  padding-block: 0;
   width: 100%;
 }
 
