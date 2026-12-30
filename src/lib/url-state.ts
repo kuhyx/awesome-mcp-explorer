@@ -51,7 +51,7 @@ const EXCLUDE_MARK = "!";
  * A comma inside a value MUST stay percent-encoded, because a bare comma is
  * this format's separator. Exactly one of the 54 categories contains one —
  * "Biology, Medicine and Bioinformatics" — and leaving its comma literal split
- * it into two tokens that matched nothing, so the sidebar promised 8 servers
+ * it into two tokens that matched nothing, so the filters promised 8 servers
  * and the list then showed none.
  */
 function encodeToken(value: string): string {

@@ -104,7 +104,7 @@ describe("round trip", () => {
     // Regression: "Biology, Medicine and Bioinformatics" is the only one of 54
     // categories with a comma. Its own comma used to be written literally, so
     // it split into "Biology" and " Medicine and Bioinformatics", matched
-    // nothing, and the sidebar promised 8 servers while the list showed none.
+    // nothing, and the filters promised 8 servers while the list showed none.
     const bio = "Biology, Medicine and Bioinformatics";
     const f = filter({ categories: { excludes: [], includes: [bio] } });
     expect(roundTrip(f).filter.categories.includes).toEqual([bio]);
@@ -130,7 +130,7 @@ describe("round trip", () => {
     expect(roundTrip(f).filter.categories.excludes).toEqual([bio]);
   });
 
-  it("decodes the exact URL the sidebar produces for that category", () => {
+  it("decodes the exact URL the filter bar produces for that category", () => {
     const { filter: decoded } = decodeFilter(
       "aaa=1&cat=Biology%2C%20Medicine%20and%20Bioinformatics",
     );

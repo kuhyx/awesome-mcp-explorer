@@ -1,6 +1,6 @@
 ---
 /**
- * The whole filter sidebar, printed in its neutral state. `<server-explorer>`
+ * The bar of filters, printed in its neutral state. `<server-explorer>`
  * owns the state and patches this markup in place.
  *
  * Headings are icons and the groups are named by `aria-label`. The range
@@ -26,7 +26,7 @@ const { categories, facets, pushed, stars } = model;
 const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => facets[key] as ReadonlyMap<string, number>;
 ---
 
-<aside class="filters">
+<div class="filters">
   <GradeFilter facets={facets} />
 
   <fieldset aria-label="Provenance" class="facet">
@@ -72,4 +72,4 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
     options={categories.map((name) => ({ name, value: name }))}
     tip="Category"
   />
-</aside>
+</div>

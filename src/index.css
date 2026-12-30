@@ -121,15 +121,30 @@ body {
 .body {
   display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
 }
 
+/* The filters are a bar at the top, never at the side. */
 .filters {
-  flex: 0 0 19rem;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  align-items: flex-start;
+  max-height: 45vh;
   overflow-y: auto;
   padding: 0.75rem;
   background: var(--surface-1);
-  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.filters > * {
+  flex: 1 1 11rem;
+}
+
+.filters > .slider-row {
+  flex-basis: 16rem;
 }
 
 /*
@@ -455,22 +470,10 @@ body {
 
 /* ---------- narrow screens ---------- */
 
-/* Below this width the sidebar cannot sit beside the list: stack them and let
- * the page itself scroll instead of nesting two scroll areas. */
+/* Below this width the page itself scrolls, instead of two scroll areas in it. */
 @media (max-width: 800px) {
   .app {
     height: auto;
-  }
-
-  .body {
-    flex-direction: column;
-  }
-
-  .filters {
-    flex: none;
-    max-height: 45vh;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
   }
 
   .list {
