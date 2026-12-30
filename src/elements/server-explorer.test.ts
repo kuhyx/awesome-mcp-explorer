@@ -68,8 +68,8 @@ describe("hydration", () => {
     await mountHome();
     expect(slider("Stars").values).toEqual([50, 500, 1500, 12_000]);
     expect(slider("Stars").querySelector(".slider-value")).toHaveTextContent("50 – 12k");
-    expect(slider("Last push").values).toHaveLength(4);
-    expect(slider("Last push").querySelector(".slider-value")).toHaveTextContent("2025-01 – 2026-07");
+    expect(slider("Updated").values).toHaveLength(4);
+    expect(slider("Updated").querySelector(".slider-value")).toHaveTextContent("2025-01 – 2026-07");
   });
 });
 

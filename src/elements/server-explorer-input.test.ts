@@ -44,7 +44,7 @@ describe("range sliders", () => {
   it("last push: the low thumb filters, the high thumb snaps back", async () => {
     const user = userEvent.setup();
     await mountHome();
-    const low = screen.getByRole("slider", { name: "Last push minimum" });
+    const low = screen.getByRole("slider", { name: "Updated minimum" });
     low.focus();
     await user.keyboard("{End}");
     expect(search()).toMatch(/^\?since=\d+$/);
@@ -52,11 +52,11 @@ describe("range sliders", () => {
     await user.keyboard("{Home}");
     expect(search()).toBe("");
 
-    const high = screen.getByRole("slider", { name: "Last push maximum" });
+    const high = screen.getByRole("slider", { name: "Updated maximum" });
     high.focus();
     await user.keyboard("{ArrowLeft}");
     expect(search()).toBe("");
-    expect(slider("Last push").hasAttribute("hi")).toBe(false);
+    expect(slider("Updated").hasAttribute("hi")).toBe(false);
   });
 
   it("ignores a bubbling change that is not from a slider", async () => {

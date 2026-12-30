@@ -60,8 +60,8 @@ const countsOf = (key: keyof typeof facets): ReadonlyMap<string, number> => face
     <RangeSlider format={formatStars} label="Stars" values={stars} />
   </div>
   <div class="slider-row" data-slider="pushed">
-    <span class="slider-icon" title="Updated"><Icon name="clock" /></span>
-    <RangeSlider format={formatMonth} label="Last push" values={pushed} />
+    <span class="slider-icon"><Icon name="clock" /></span>
+    <RangeSlider format={formatMonth} label="Updated" values={pushed} />
   </div>
 
   <TriStatePicker

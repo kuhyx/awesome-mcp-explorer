@@ -40,24 +40,24 @@ const sortKeys = Object.keys(SORT_LABELS) as SortKey[];
         );
       })
     }
-    <button aria-label="Sort descending" class="icon-btn" data-action="sort-dir" title="Order" type="button">↓</button>
+    <button aria-label="Sort descending" class="icon-btn" data-action="sort-dir" data-demo="sort" data-tip="Order" type="button">↓</button>
   </div>
 
   <div class="statbar-actions">
     {
       SITE_APP_BASE !== undefined && (
-        <button aria-expanded="false" aria-label="Filters" class="icon-btn filters-btn" data-action="toggle-filters" title="Filters" type="button">
+        <button aria-expanded="false" aria-label="Filters" class="icon-btn filters-btn" data-action="toggle-filters" data-demo="filter" data-tip="Filters" type="button">
           <Icon name="filter" />
         </button>
       )
     }
-    <button aria-label="Reset filters" class="icon-btn" data-action="reset" hidden title="Reset" type="button">
+    <button aria-label="Reset filters" class="icon-btn" data-action="reset" data-demo="undo" data-tip="Reset" hidden type="button">
       <Icon name="reset" /><span class="badge" data-reset-count>0</span>
     </button>
-    <button aria-label="Copy link" class="icon-btn copy-btn" data-action="copy" title="Copy" type="button">
+    <button aria-label="Copy link" class="icon-btn copy-btn" data-action="copy" data-demo="copy" data-tip="Copy" type="button">
       <Icon class="when-idle" name="link" /><Icon class="when-copied" name="check" />
     </button>
-    <label class="sort" title="Export">
+    <label class="sort" data-demo="download" data-tip="Export">
       <Icon name="download" />
       <select aria-label="Export" data-export>
         <option hidden selected value=""></option>
