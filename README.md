@@ -1,5 +1,8 @@
 # The `awesome-mcp-explorer` site helps you find MCP servers
 
+**We do not use this app now (`2026-12-31`).**
+You can read this repo, but no one works on it.
+
 This site lets you filter and sort each server in
 [`punkpeye/awesome-mcp-servers`](https://github.com/punkpeye/awesome-mcp-servers).
 That list holds 2,981 servers.
